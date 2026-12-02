@@ -1,0 +1,4 @@
+httpsUser-agent: *
+Allow: /
+
+Sitemap: https://sameer-khan.xyz/sitemap.xml
