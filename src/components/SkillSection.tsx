@@ -10,14 +10,10 @@ const SkillSection = () => {
   return (
     <section id="skills" className="w-full space-y-6">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <p className="text-2xl font-light tracking-tight sm:text-3xl">
-            Technologies
-          </p>
-        </div>
+        <p className="section-title">Technologies</p>
         <button
           onClick={() => setIsInline(!isInline)}
-          className="flex h-8 w-8 items-center justify-center rounded-md border border-dashed border-border/70 bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] text-muted-foreground transition-colors duration-180 hover:bg-white/10 hover:text-foreground"
           title={isInline ? "Show animated rows" : "Show inline"}
           aria-label="Toggle inline view"
         >
@@ -30,10 +26,7 @@ const SkillSection = () => {
           {skillRows.map((row, index) => (
             <div key={index} className="flex flex-wrap gap-2 sm:gap-3">
               {row.items.map((skill) => (
-                <span
-                  key={skill.name}
-                  className="bg-card inline-flex items-center gap-1.5 rounded-md border border-dashed px-2.5 py-1.5 text-sm text-foreground transition-colors hover:bg-accent"
-                >
+                <span key={skill.name} className="tech-pill">
                   <TechIcon item={skill} className="h-4 w-4" />
                   {skill.name}
                 </span>
@@ -42,9 +35,8 @@ const SkillSection = () => {
           ))}
         </div>
       ) : (
-        <div className="relative flex flex-col gap-4">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-20 z-10 bg-linear-to-r from-background to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-20 z-10 bg-linear-to-l from-background to-transparent" />
+        // Edge fade uses a mask (not a solid colour) so the background stays visible
+        <div className="flex flex-col gap-4 [-webkit-mask-image:linear-gradient(to_right,transparent,black_80px,black_calc(100%-80px),transparent)] [mask-image:linear-gradient(to_right,transparent,black_80px,black_calc(100%-80px),transparent)]">
           {skillRows.map((row) => (
             <SkillRow
               key={`${row.direction}-${row.items[0].name}`}
