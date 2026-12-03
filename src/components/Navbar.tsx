@@ -2,8 +2,7 @@ import { Menu, Moon, Sun, TvMinimal, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { Tabs, TabsList, TabsTrigger } from "./ui/tabs";
 import { useTheme } from "next-themes";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const navItems = [
   { href: "/projects", label: "Projects" },
@@ -12,10 +11,10 @@ const navItems = [
 ];
 
 const themes = [
-  { theme: "system", icon: TvMinimal, label: "System theme" },
-  { theme: "light", icon: Sun, label: "Light theme" },
-  { theme: "dark", icon: Moon, label: "Dark theme" },
-] as const;
+  { theme: "system", icon: TvMinimal },
+  { theme: "light", icon: Sun },
+  { theme: "dark", icon: Moon },
+];
 
 const ThemeSwitch = ({
   value,
@@ -28,18 +27,14 @@ const ThemeSwitch = ({
     value={value}
     onValueChange={(v) => onChange(v as "light" | "dark" | "system")}
   >
-    <TabsList className="liquid-theme-list">
-      {themes.map(({ theme, icon: Icon, label }) => (
+    <TabsList className="flex shrink-0 gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1">
+      {themes.map(({ theme, icon: Icon }) => (
         <TabsTrigger
           key={theme}
           value={theme}
-          aria-label={label}
-          title={label}
-          className="liquid-theme-trigger"
+          className="flex h-7 w-7 items-center justify-center rounded-full bg-transparent text-muted-foreground transition-colors duration-180 hover:text-foreground data-[state=active]:bg-white/10 data-[state=active]:text-foreground! data-[state=active]:shadow-none dark:data-[state=active]:bg-white/10 dark:data-[state=active]:border-transparent"
         >
-          <span className="liquid-theme-icon">
-            <Icon aria-hidden="true" />
-          </span>
+          <Icon className="size-[15px]" />
         </TabsTrigger>
       ))}
     </TabsList>
@@ -51,188 +46,100 @@ const Navbar = () => {
   const { theme, setTheme } = useTheme();
   const currentTheme = theme ?? "system";
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const updateScrollState = () => setIsScrolled(window.scrollY > 24);
-
-    updateScrollState();
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-
-    return () => window.removeEventListener("scroll", updateScrollState);
-  }, []);
-
-  useEffect(() => {
-    setIsOpen(false);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
-    };
-
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [isOpen]);
-
-  const transition = shouldReduceMotion
-    ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 420, damping: 34, mass: 0.8 };
 
   return (
     <>
-      <motion.nav
-        aria-label="Main navigation"
-        className={`nav-glass navbar-liquid fixed left-1/2 top-7 z-50 flex -translate-x-1/2 items-center px-5 sm:px-6 ${
-          isScrolled ? "navbar-liquid--scrolled" : ""
-        }`}
-        animate={{
-          height: isScrolled ? 62 : 72,
-          scale: isScrolled ? 0.985 : 1,
-        }}
-        transition={transition}
-      >
+      {/* Main Navbar */}
+      <nav className="nav-glass fixed left-1/2 top-7 z-50 flex h-[72px] w-[min(420px,calc(100%-24px))] -translate-x-1/2 items-center px-5 sm:px-6 md:w-max md:max-w-[calc(100vw-32px)]">
         <div className="flex w-full items-center justify-between gap-3 md:w-auto md:justify-start md:gap-4">
+          {/* Logo */}
           <Link
             to="/"
             onClick={() => setIsOpen(false)}
-            className="liquid-navbar-logo shrink-0 whitespace-nowrap text-lg font-normal text-foreground sm:text-xl"
+            className="shrink-0 whitespace-nowrap text-lg font-normal text-foreground transition-opacity hover:opacity-80 sm:text-xl"
             style={{ fontFamily: "Amsterdam Handwriting" }}
           >
             @Sameerkhan
           </Link>
 
+          {/* Desktop Navigation Links */}
           <div className="hidden shrink-0 items-center gap-1 md:flex">
-            {navItems.map(({ href, label }) => {
-              const isActive = location.pathname.startsWith(href);
-
-              return (
-                <Link
-                  key={label}
-                  to={href}
-                  className="liquid-nav-link nav-link whitespace-nowrap"
-                  data-active={isActive}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="liquid-nav-active"
-                      className="liquid-nav-active"
-                      transition={transition}
-                    />
-                  )}
-                  <span className="relative z-[1]">{label}</span>
-                </Link>
-              );
-            })}
+            {navItems.map(({ href, label }) => (
+              <Link
+                key={label}
+                to={href}
+                className="nav-link whitespace-nowrap"
+                data-active={location.pathname.startsWith(href)}
+              >
+                {label}
+              </Link>
+            ))}
           </div>
 
+          {/* Divider */}
           <div
-            className="liquid-nav-divider hidden h-5 w-px shrink-0 md:block"
+            className="hidden h-5 w-px shrink-0 bg-white/12 md:block"
             aria-hidden="true"
           />
 
+          {/* Theme Switcher - INSIDE MAIN NAVBAR */}
           <div className="hidden shrink-0 items-center md:flex">
             <ThemeSwitch value={currentTheme} onChange={setTheme} />
           </div>
 
+          {/* Mobile Menu Button */}
           <button
-            type="button"
-            className="liquid-menu-toggle relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full md:hidden"
-            onClick={() => setIsOpen((open) => !open)}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
+            className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-180 hover:bg-white/[0.06] hover:text-foreground md:hidden"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle Menu"
             aria-expanded={isOpen}
-            aria-controls="mobile-navigation"
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={isOpen ? "close" : "menu"}
-                initial={
-                  shouldReduceMotion
-                    ? false
-                    : { opacity: 0, rotate: -35, scale: 0.75 }
-                }
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={
-                  shouldReduceMotion
-                    ? undefined
-                    : { opacity: 0, rotate: 35, scale: 0.75 }
-                }
-                transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
-                className="absolute flex items-center justify-center"
-              >
-                {isOpen ? <X size={19} /> : <Menu size={19} />}
-              </motion.span>
-            </AnimatePresence>
+            <Menu
+              className={`absolute transition-opacity duration-200 ${
+                isOpen ? "opacity-0" : "opacity-100"
+              }`}
+              size={20}
+            />
+            <X
+              className={`absolute transition-opacity duration-200 ${
+                isOpen ? "opacity-100" : "opacity-0"
+              }`}
+              size={20}
+            />
           </button>
         </div>
-      </motion.nav>
+      </nav>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id="mobile-navigation"
-            aria-label="Mobile navigation"
-            className="nav-glass navbar-liquid navbar-liquid-mobile fixed left-1/2 top-[108px] z-50 flex w-[min(460px,calc(100%-24px))] -translate-x-1/2 origin-top flex-col gap-3 p-4 md:hidden"
-            initial={
-              shouldReduceMotion ? false : { opacity: 0, y: -10, scale: 0.97 }
-            }
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={
-              shouldReduceMotion
-                ? undefined
-                : { opacity: 0, y: -8, scale: 0.98 }
-            }
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.2,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
-            <div className="flex flex-col gap-1">
-              {navItems.map(({ href, label }, index) => {
-                const isActive = location.pathname.startsWith(href);
+      {/* Mobile Menu */}
+      <div
+        className={`nav-glass fixed left-1/2 top-[108px] z-50 flex w-[min(460px,calc(100%-24px))] -translate-x-1/2 origin-top flex-col gap-3 rounded-3xl p-4 transition-all duration-200 md:hidden ${
+          isOpen
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-3 opacity-0"
+        }`}
+      >
+        <div className="flex flex-col gap-1">
+          {navItems.map(({ href, label }) => (
+            <Link
+              key={label}
+              to={href}
+              onClick={() => setIsOpen(false)}
+              className="nav-link !rounded-xl !px-3 !py-2.5 !text-sm"
+              data-active={location.pathname.startsWith(href)}
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
 
-                return (
-                  <motion.div
-                    key={label}
-                    initial={shouldReduceMotion ? false : { opacity: 0, x: -7 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{
-                      delay: shouldReduceMotion ? 0 : index * 0.035,
-                    }}
-                  >
-                    <Link
-                      to={href}
-                      onClick={() => setIsOpen(false)}
-                      className="liquid-mobile-link nav-link"
-                      data-active={isActive}
-                      aria-current={isActive ? "page" : undefined}
-                    >
-                      <span>{label}</span>
-                      {isActive && (
-                        <span className="liquid-mobile-active-dot" />
-                      )}
-                    </Link>
-                  </motion.div>
-                );
-              })}
-            </div>
+        <div className="h-px w-full bg-white/10" aria-hidden="true" />
 
-            <div
-              className="liquid-mobile-divider h-px w-full"
-              aria-hidden="true"
-            />
+        <div className="flex items-center justify-between px-1">
+          <span className="text-sm text-muted-foreground">Theme</span>
 
-            <div className="flex items-center justify-between px-1">
-              <span className="text-sm text-muted-foreground">Appearance</span>
-              <ThemeSwitch value={currentTheme} onChange={setTheme} />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          <ThemeSwitch value={currentTheme} onChange={setTheme} />
+        </div>
+      </div>
     </>
   );
 };
