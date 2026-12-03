@@ -27,7 +27,7 @@ export type RepoContribution = {
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const DEFAULT_ACCENT = "#39d353";
+const DEFAULT_ACCENT = "var(--github-level-4)";
 const DEFAULT_CELL_SIZE = 9;
 const DEFAULT_LABEL = "Top repositories:";
 const DEFAULT_MONTHS = 12;
@@ -383,8 +383,21 @@ const ContributionGrid = ({
                   <motion.div
                     key={day.date}
                     onPointerEnter={hover(day)}
-                    className="shrink-0 rounded-[2.5px] bg-foreground/[0.07]"
-                    style={{ width: cellSize, height: cellSize }}
+                    className="shrink-0 rounded-[2.5px]"
+                    whileHover={
+                      reduceMotion
+                        ? undefined
+                        : {
+                            scale: 1.18,
+                            filter:
+                              "drop-shadow(0 0 5px var(--github-cell-glow))",
+                          }
+                    }
+                    style={{
+                      width: cellSize,
+                      height: cellSize,
+                      backgroundColor: "var(--github-cell-empty)",
+                    }}
                     initial={reduceMotion ? false : { opacity: 0, scale: 0.4 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{
@@ -733,7 +746,12 @@ const Stats = () => (
       username="voidd-sam"
       cellSize={10}
       months={12}
-      accent={["#0e4429", "#006d32", "#26a641", "#39d353"]}
+      accent={[
+        "var(--github-level-1)",
+        "var(--github-level-2)",
+        "var(--github-level-3)",
+        "var(--github-level-4)",
+      ]}
       className="w-full"
       style={{ width: "100%" }}
     />
