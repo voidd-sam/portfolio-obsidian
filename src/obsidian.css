@@ -1,4 +1,4 @@
-/* ===== OBSIDIAN LIQUID: Enhanced Frost System ===== */
+/* ===== OBSIDIAN LIQUID: Enhanced Frost System (Refined) ===== */
 
 /* Light-mode fallbacks (dark is the real theme) */
 :root {
@@ -10,25 +10,25 @@
   --r-card: 20px;
 
   /* ENHANCED FROST: Increased opacity values */
-  --glass-bg: rgba(255, 255, 255, 0.7); /* was 0.6 */
-  --glass-bg-strong: rgba(255, 255, 255, 0.85); /* was 0.8 */
-  --glass-bg-subtle: rgba(0, 0, 0, 0.06); /* was 0.04 */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-strong: rgba(255, 255, 255, 0.85);
+  --glass-bg-subtle: rgba(0, 0, 0, 0.06);
 
-  /* ENHANCED BORDERS: More visible */
-  --glass-border: rgba(0, 0, 0, 0.15); /* was 0.1 */
-  --glass-border-hover: rgba(0, 0, 0, 0.28); /* was 0.22 */
-  --glass-border-subtle: rgba(0, 0, 0, 0.1); /* was 0.07 */
+  /* SUBTLE BORDERS: Slightly stronger but not thick */
+  --glass-border: rgba(0, 0, 0, 0.12); /* was 0.1 - subtle increase */
+  --glass-border-hover: rgba(0, 0, 0, 0.25); /* was 0.22 */
+  --glass-border-subtle: rgba(0, 0, 0, 0.08); /* was 0.07 */
 
   --glass-highlight: rgba(255, 255, 255, 0.85);
-  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.12); /* slightly stronger shadow */
+  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
 
-  --edge-top: rgba(0, 0, 0, 0.22); /* was 0.18 */
-  --edge-mid: rgba(0, 0, 0, 0.05); /* was 0.03 */
-  --edge-bot: rgba(0, 0, 0, 0.12); /* was 0.08 */
+  --edge-top: rgba(0, 0, 0, 0.2); /* was 0.18 */
+  --edge-mid: rgba(0, 0, 0, 0.04); /* was 0.03 */
+  --edge-bot: rgba(0, 0, 0, 0.1); /* was 0.08 */
 
-  --card-glass: rgba(255, 255, 255, 0.9); /* was 0.85 */
+  --card-glass: rgba(255, 255, 255, 0.9);
   --card-glass-hover: #ffffff;
-  --nav-bg: rgba(255, 255, 255, 0.75); /* was 0.7 */
+  --nav-bg: rgba(255, 255, 255, 0.75);
 
   --btn-primary-bg: #111111;
   --btn-primary-fg: #ffffff;
@@ -58,25 +58,25 @@
   --ring: rgba(255, 255, 255, 0.5);
 
   /* ENHANCED DARK FROST: More opaque for better frost effect */
-  --glass-bg: rgba(255, 255, 255, 0.06); /* was 0.035 */
-  --glass-bg-strong: rgba(255, 255, 255, 0.1); /* was 0.065 */
-  --glass-bg-subtle: rgba(255, 255, 255, 0.08); /* was 0.055 */
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-bg-strong: rgba(255, 255, 255, 0.1);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.08);
 
-  /* STRONGER BORDERS for dark mode */
-  --glass-border: rgba(255, 255, 255, 0.18); /* was 0.13 */
-  --glass-border-hover: rgba(255, 255, 255, 0.32); /* was 0.25 */
-  --glass-border-subtle: rgba(255, 255, 255, 0.12); /* was 0.08 */
+  /* REFINED BORDERS: Keep them thin but more visible */
+  --glass-border: rgba(255, 255, 255, 0.15); /* was 0.13 - subtle increase */
+  --glass-border-hover: rgba(255, 255, 255, 0.28); /* was 0.25 */
+  --glass-border-subtle: rgba(255, 255, 255, 0.1); /* was 0.08 */
 
-  --glass-highlight: rgba(255, 255, 255, 0.18); /* was 0.12 */
-  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.45); /* was 0.35 */
+  --glass-highlight: rgba(255, 255, 255, 0.16); /* was 0.12 */
+  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 
-  --edge-top: rgba(255, 255, 255, 0.35); /* was 0.28 */
-  --edge-mid: rgba(255, 255, 255, 0.06); /* was 0.04 */
-  --edge-bot: rgba(255, 255, 255, 0.15); /* was 0.1 */
+  --edge-top: rgba(255, 255, 255, 0.32); /* was 0.28 */
+  --edge-mid: rgba(255, 255, 255, 0.05); /* was 0.04 */
+  --edge-bot: rgba(255, 255, 255, 0.13); /* was 0.1 */
 
-  --card-glass: rgba(18, 18, 18, 0.85); /* was 0.78 */
-  --card-glass-hover: rgba(24, 24, 24, 0.92); /* was 0.86 */
-  --nav-bg: rgba(15, 15, 15, 0.75); /* was 0.65 */
+  --card-glass: rgba(18, 18, 18, 0.85);
+  --card-glass-hover: rgba(24, 24, 24, 0.92);
+  --nav-bg: rgba(15, 15, 15, 0.75);
 
   --btn-primary-bg: #eeeeee;
   --btn-primary-fg: #080808;
@@ -86,15 +86,15 @@
 }
 
 @layer components {
-  /* ---- Glass panel - ENHANCED BLUR ---- */
+  /* ---- Glass panel - ENHANCED BLUR, KEEP THIN BORDERS ---- */
   .glass,
   .project-card,
   .nav-glass {
     position: relative;
     background: var(--glass-bg);
-    -webkit-backdrop-filter: blur(32px) saturate(180%); /* INCREASED: was 24px, added saturation */
-    backdrop-filter: blur(32px) saturate(180%); /* INCREASED: was 24px, added saturation */
-    border: 1px solid var(--glass-border); /* SLIGHTLY THICKER: was 1px */
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+    backdrop-filter: blur(32px) saturate(180%);
+    border: 1px solid var(--glass-border); /* KEPT AT 1px - thin and elegant */
     border-radius: var(--r-card);
     box-shadow:
       inset 0 1px 0 var(--glass-highlight),
@@ -108,7 +108,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 1.5px; /* MATCHES BORDER: was 1px */
+    padding: 1px; /* KEPT AT 1px to match border */
     background: linear-gradient(
       180deg,
       var(--edge-top),
@@ -133,13 +133,13 @@
       transform 250ms ease,
       border-color 250ms ease,
       background 250ms ease,
-      backdrop-filter 250ms ease; /* ADDED: smooth blur transition */
+      backdrop-filter 250ms ease;
   }
   .project-card:hover {
     transform: translateY(-4px);
     border-color: var(--glass-border-hover);
     background: var(--glass-bg-strong);
-    -webkit-backdrop-filter: blur(40px) saturate(200%); /* EVEN MORE FROST ON HOVER */
+    -webkit-backdrop-filter: blur(40px) saturate(200%);
     backdrop-filter: blur(40px) saturate(200%);
   }
 
@@ -174,7 +174,7 @@
     border: 1px solid var(--glass-border-subtle);
     border-radius: var(--r-badge);
     color: var(--foreground);
-    -webkit-backdrop-filter: blur(16px); /* ADDED: small blur for pills */
+    -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     transition:
       background 180ms ease,
@@ -199,7 +199,7 @@
     background: var(--glass-bg-strong);
     border: 1px solid var(--glass-border);
     border-radius: var(--r-badge);
-    -webkit-backdrop-filter: blur(20px); /* INCREASED: was 14px */
+    -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
   }
 
@@ -229,7 +229,7 @@
     background: var(--glass-bg-subtle);
     color: var(--foreground);
     border: 1px solid var(--glass-border);
-    -webkit-backdrop-filter: blur(12px); /* ADDED: subtle blur on buttons */
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
   }
   .btn-glass:hover {
