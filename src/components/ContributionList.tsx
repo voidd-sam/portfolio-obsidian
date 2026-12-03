@@ -56,14 +56,14 @@ const ContributionList = ({
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center gap-3">
-        <div className="w-10 h-10 rounded-lg border border-dashed border-border/60 bg-muted/20 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-[10px] border border-white/10 bg-white/[0.05] flex items-center justify-center">
           {type === "pr" ? (
             <GitPullRequest className="w-4 h-4 text-muted-foreground/40" />
           ) : (
             <CircleDot className="w-4 h-4 text-muted-foreground/40" />
           )}
         </div>
-        <p className="text-sm text-muted-foreground font-light">
+        <p className="text-sm text-muted-foreground">
           {type === "pr" ? "No pull requests yet." : "No issues raised yet."}
         </p>
       </div>
@@ -76,7 +76,7 @@ const ContributionList = ({
         <AccordionItem
           key={item.id}
           value={item.id}
-          className="border-border/60 border-dashed"
+          className="border-white/10"
         >
           <AccordionTrigger className="hover:no-underline py-4 gap-4 items-start group/trigger">
             <div className="flex items-start gap-3 flex-1 min-w-0 text-left">
@@ -91,7 +91,7 @@ const ContributionList = ({
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/link inline-flex items-center gap-1.5 text-[15px] font-light tracking-tight text-foreground leading-snug hover:text-muted-foreground transition-colors"
+                  className="group/link inline-flex items-center gap-1.5 text-[14px] font-normal tracking-tight text-foreground leading-snug hover:text-muted-foreground transition-colors"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <span className="wrap-break-word">{item.title}</span>
@@ -101,13 +101,13 @@ const ContributionList = ({
                   <span className="font-mono text-xs text-muted-foreground/60">
                     #{item.id}
                   </span>
-                  <span className="w-px h-2.5 bg-border/60" />
+                  <span className="w-px h-2.5 bg-white/15" />
                   <span
                     className={`font-mono text-xs ${statusColor[item.status]}`}
                   >
                     {statusLabel[item.status]}
                   </span>
-                  <span className="w-px h-2.5 bg-border/60" />
+                  <span className="w-px h-2.5 bg-white/15" />
                   <span className="font-mono text-xs text-muted-foreground/60">
                     {item.date}
                   </span>
@@ -117,8 +117,8 @@ const ContributionList = ({
           </AccordionTrigger>
 
           <AccordionContent>
-            <div className="ml-7 pb-4 pl-4 border-l border-dashed border-border/60">
-              <p className="text-[15px] text-muted-foreground font-light leading-relaxed">
+            <div className="ml-7 pb-4 pl-4 border-l border-white/10">
+              <p className="text-[13px] text-muted-foreground leading-relaxed">
                 {item.description}
               </p>
             </div>

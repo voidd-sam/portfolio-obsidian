@@ -9,26 +9,25 @@ const Contact = () => {
   const navigate = useNavigate();
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col px-6 pb-8 pt-28  sm:pb-24 space-y-8">
+    <main className="mx-auto flex w-full max-w-[820px] flex-col space-y-8 px-5 pb-16 pt-28">
       <FadeIn yOffset={10} duration={0.4}>
         <button
           onClick={() => navigate("/")}
-          className="flex w-fit items-center gap-3 text-md font-light tracking-tight text-muted-foreground cursor-pointer duration-200 hover:text-foreground"
+          className="nav-link -ml-3 flex w-fit cursor-pointer items-center gap-2"
         >
-          <ChevronLeft size={20} strokeWidth={2.25} /> Back to Home
+          <ChevronLeft size={16} strokeWidth={2.25} /> Back to Home
         </button>
       </FadeIn>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 pt-4">
-        {/* Left Side: Matter */}
-        <div className="flex flex-col gap-10 justify-center">
+      <div className="grid grid-cols-1 gap-12 pt-4 md:grid-cols-2 md:gap-16">
+        <div className="flex flex-col justify-center gap-6">
           <FadeIn delay={0.1}>
-            <h1 className="text-3xl font-light tracking-tight sm:text-4xl">
+            <h1 className="text-[28px] font-normal tracking-tight sm:text-[32px]">
               Let's connect
             </h1>
           </FadeIn>
           <FadeIn delay={0.15}>
-            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
               I'm always open to discussing new projects, creative ideas, or
               opportunities to be part of your visions. Whether you have a
               question or just want to say hi, feel free to drop a message!
@@ -36,8 +35,7 @@ const Contact = () => {
           </FadeIn>
         </div>
 
-        {/* Right Side: Links */}
-        <div className="flex flex-col gap-3 justify-center">
+        <div className="flex flex-col justify-center gap-3">
           {socials.map((social, index) => (
             <FadeIn key={social.name} delay={0.2 + index * 0.05}>
               <a
@@ -46,7 +44,7 @@ const Contact = () => {
                 rel={
                   social.href.startsWith("mailto") ? undefined : "noreferrer"
                 }
-                className="group flex items-center justify-between rounded-xl border border-dashed border-border/80 bg-card p-4 transition-all hover:border-foreground/30 hover:bg-muted/20"
+                className="glass group flex items-center justify-between p-4 transition-[border-color,background] duration-250 hover:border-(--glass-border-hover) hover:bg-(--glass-bg-strong)"
               >
                 <div className="flex items-center gap-4">
                   <img
@@ -58,7 +56,7 @@ const Contact = () => {
                     alt={social.name}
                     className="h-6 w-6 rounded-sm object-contain"
                   />
-                  <span className="text-base font-light tracking-tight">
+                  <span className="text-[15px] tracking-tight">
                     {social.name}
                   </span>
                 </div>

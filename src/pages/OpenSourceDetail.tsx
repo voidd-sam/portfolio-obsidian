@@ -3,13 +3,12 @@ import { openSourceProjects } from "@/data/opensource";
 import { useParams, useNavigate } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import {
-  ChevronLeft,
-  CircleDot,
-  GitPullRequest,
-} from "lucide-react";
+import { ChevronLeft, CircleDot, GitPullRequest } from "lucide-react";
 import { FadeIn } from "@/components/helpers/FadeIn";
 import ContributionList from "@/components/ContributionList";
+
+const statPill =
+  "inline-flex items-center gap-1.5 rounded-[10px] border border-white/10 bg-white/[0.05] px-2.5 py-1.5 text-xs text-muted-foreground";
 
 const OpenSourceDetail = () => {
   const { slug } = useParams();
@@ -18,7 +17,7 @@ const OpenSourceDetail = () => {
 
   if (!project) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-xl text-muted-foreground font-light">
+      <div className="flex min-h-screen items-center justify-center text-xl text-muted-foreground">
         Project not found
       </div>
     );
@@ -27,81 +26,71 @@ const OpenSourceDetail = () => {
   const totalContributions = project.prs.length + project.issues.length;
 
   const statPills = (
-    <div className="flex items-center gap-2 flex-wrap">
-      <span className="inline-flex items-center gap-1.5 text-xs tracking-wide text-muted-foreground bg-muted/30 border border-border/60 border-dashed px-2.5 py-1 rounded-md">
-        <GitPullRequest className="w-3 h-3 text-purple-500" />
+    <div className="flex flex-wrap items-center gap-2">
+      <span className={statPill}>
+        <GitPullRequest className="h-3 w-3 text-purple-500" />
         {project.prs.length} pull request{project.prs.length !== 1 ? "s" : ""}
       </span>
-      <span className="inline-flex items-center gap-1.5 text-xs tracking-wide text-muted-foreground bg-muted/30 border border-border/60 border-dashed px-2.5 py-1 rounded-md">
-        <CircleDot className="w-3 h-3 text-emerald-500" />
+      <span className={statPill}>
+        <CircleDot className="h-3 w-3 text-emerald-500" />
         {project.issues.length} issue{project.issues.length !== 1 ? "s" : ""}
       </span>
-      <span className="inline-flex items-center gap-1.5 text-xs tracking-wide text-muted-foreground bg-muted/30 border border-border/60 border-dashed px-2.5 py-1 rounded-md">
-        {totalContributions} total
-      </span>
+      <span className={statPill}>{totalContributions} total</span>
     </div>
   );
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col px-6 pt-6 pb-8 pt-28 sm:pb-24 space-y-8">
-      {/* Back */}
+    <main className="mx-auto flex w-full max-w-[820px] flex-col space-y-8 px-5 pb-16 pt-28">
       <FadeIn yOffset={10} duration={0.4}>
         <button
           onClick={() => navigate("/opensource")}
-          className="flex w-fit items-center gap-2 text-md font-light tracking-tight text-muted-foreground cursor-pointer hover:text-foreground transition-colors"
+          className="nav-link -ml-3 flex w-fit cursor-pointer items-center gap-2"
         >
-          <ChevronLeft size={16} strokeWidth={2} />
-          Back to Experience
+          <ChevronLeft size={16} strokeWidth={2.25} />
+          Back to Contributions
         </button>
       </FadeIn>
 
-      {/* Header */}
       <FadeIn delay={0.1}>
         <div className="flex flex-col gap-4">
           <div className="flex flex-row gap-4">
-            {/* Square icon panel */}
-            <div className="shrink-0 w-16 h-16 sm:w-28 sm:h-28 rounded-xl border border-dashed border-border/80 bg-muted/20 flex items-center justify-center p-1.5 sm:p-1 overflow-hidden">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-white/10 bg-card p-2 sm:h-28 sm:w-28">
               <img
                 src={project.logoLight}
                 alt={project.name}
-                className="w-full h-full object-contain dark:hidden"
+                className="h-full w-full object-contain dark:hidden"
               />
               <img
                 src={project.logoDark}
                 alt={project.name}
-                className="hidden w-full h-full object-contain dark:block"
+                className="hidden h-full w-full object-contain dark:block"
               />
             </div>
 
-            {/* Text content */}
-            <div className="flex flex-col justify-center flex-1 min-w-0 sm:py-0.5 gap-2">
-              <h1 className="text-xl font-light tracking-tight sm:text-3xl leading-none">
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-6 decoration-[0.2px] transition-all">
+            <div className="flex min-w-0 flex-1 flex-col justify-center gap-2">
+              <h1 className="text-xl font-normal leading-none tracking-tight sm:text-[28px]">
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="decoration-[0.5px] underline-offset-6 transition-all hover:underline"
+                >
                   {project.name}
                 </a>
               </h1>
-              <p className="text-sm sm:text-base text-muted-foreground font-light leading-snug line-clamp-2 sm:line-clamp-none">
+              <p className="line-clamp-2 text-[13px] leading-snug text-muted-foreground sm:line-clamp-none sm:text-sm">
                 {project.description}
               </p>
-
-              {/* Desktop Stats */}
-              <div className="hidden sm:block mt-1 sm:mt-2">
-                {statPills}
-              </div>
+              <div className="mt-1 hidden sm:block">{statPills}</div>
             </div>
           </div>
 
-          {/* Mobile Stats */}
-          <div className="block sm:hidden w-full">
-            {statPills}
-          </div>
+          <div className="block w-full sm:hidden">{statPills}</div>
         </div>
       </FadeIn>
 
-      {/* Divider */}
-      <div className="w-full h-px bg-border/60 border-dashed" />
+      <div className="h-px w-full bg-white/10" />
 
-      {/* Tabs */}
       <FadeIn delay={0.15}>
         <Tabs defaultValue="prs" className="w-full">
           <TabsList variant="line" className="w-full justify-start">
