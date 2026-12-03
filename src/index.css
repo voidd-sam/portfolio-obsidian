@@ -335,3 +335,9 @@
   background-color: #ffffff;
   color: #000000;
 }
+
+@layer base {
+  html {
+    font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  }
+}

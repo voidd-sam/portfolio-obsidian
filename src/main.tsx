@@ -17,12 +17,13 @@ import SmoothScroll from "./components/helpers/SmoothScroll.tsx";
 import Footer from "./components/Footer.tsx";
 import OpenSource from "./pages/OpenSource.tsx";
 import OpenSourceDetail from "./pages/OpenSourceDetail.tsx";
+import ObsidianBackground from "./components/ObsidianBackground.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider
       attribute="class"
-      defaultTheme="system"
+      defaultTheme="dark"
       enableSystem
       disableTransitionOnChange
     >
@@ -30,7 +31,8 @@ createRoot(document.getElementById("root")!).render(
         <SmoothScroll>
           <BrowserRouter>
             <ScrollToTop />
-            <div className="flex flex-col min-h-screen bg-background text-foreground">
+            <div className="flex flex-col min-h-screen text-foreground">
+              <ObsidianBackground />
               <Navbar />
               <div className="flex-1">
                 <Routes>
@@ -39,7 +41,10 @@ createRoot(document.getElementById("root")!).render(
                   <Route path="/projects" element={<Projects />} />
                   <Route path="/projects/:slug" element={<ProjectDetail />} />
                   <Route path="/opensource" element={<OpenSource />} />
-                  <Route path="/opensource/:slug" element={<OpenSourceDetail />} />
+                  <Route
+                    path="/opensource/:slug"
+                    element={<OpenSourceDetail />}
+                  />
                   <Route path="/blogs/:slug" element={<BlogDetail />} />
                   <Route path="/contact" element={<Contact />} />
                 </Routes>
