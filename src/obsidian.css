@@ -94,7 +94,7 @@
     background: var(--glass-bg);
     -webkit-backdrop-filter: blur(32px) saturate(180%); /* INCREASED: was 24px, added saturation */
     backdrop-filter: blur(32px) saturate(180%); /* INCREASED: was 24px, added saturation */
-    border: 1.5px solid var(--glass-border); /* SLIGHTLY THICKER: was 1px */
+    border: 1px solid var(--glass-border); /* SLIGHTLY THICKER: was 1px */
     border-radius: var(--r-card);
     box-shadow:
       inset 0 1px 0 var(--glass-highlight),
