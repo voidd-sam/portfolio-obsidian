@@ -71,7 +71,9 @@
 
 @layer components {
   /* ---- Glass panel ---- */
-  .glass {
+  .glass,
+  .project-card,
+  .nav-glass {
     position: relative;
     background: var(--glass-bg);
     -webkit-backdrop-filter: blur(24px);
@@ -82,7 +84,9 @@
       inset 0 1px 0 var(--glass-highlight),
       var(--glass-shadow);
   }
-  .glass::before {
+  .glass::before,
+  .project-card::before,
+  .nav-glass::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -105,14 +109,8 @@
     background: var(--glass-bg-strong);
   }
 
-  /* ---- Project card ---- */
+  /* ---- Project card: same glass as .glass, plus the hover lift ---- */
   .project-card {
-    background: var(--card-glass);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--r-card);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
     transition:
       transform 250ms ease,
       border-color 250ms ease,
@@ -121,19 +119,12 @@
   .project-card:hover {
     transform: translateY(-4px);
     border-color: var(--glass-border-hover);
-    background: var(--card-glass-hover);
+    background: var(--glass-bg-strong);
   }
 
-  /* ---- Navbar ---- */
+  /* ---- Navbar: same glass as .glass, pill shaped ---- */
   .nav-glass {
-    background: var(--nav-bg);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
-    border: 1px solid var(--glass-border);
     border-radius: 999px;
-    box-shadow:
-      inset 0 1px 0 var(--glass-highlight),
-      var(--glass-shadow);
   }
   .nav-link {
     padding: 6px 12px;
