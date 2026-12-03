@@ -3,6 +3,7 @@ import SkillSection from "./components/SkillSection";
 import { FadeIn } from "./components/helpers/FadeIn";
 import { lazy, Suspense } from "react";
 import QuoteSection from "./components/QuoteSection";
+import ObsidianBackground from "./components/ObsidianBackground";
 
 const ProjectSection = lazy(() => import("./components/ProjectSection"));
 const OpenSourceSection = lazy(() => import("./components/OpenSourceSection"));
@@ -12,8 +13,9 @@ const Stats = lazy(() => import("./components/Stats"));
 const App = () => {
   return (
     <div className="min-h-screen text-foreground flex flex-col relative">
+      <ObsidianBackground />
       <div className="relative z-10 flex flex-col flex-1">
-        <main className="pt-5 mx-auto flex w-full max-w-3xl flex-col gap-20 px-6 pb-6 sm:gap-20 sm:pb-20 overflow-hidden">
+        <main className="pt-5 mx-auto flex w-full max-w-[820px] flex-col gap-16 px-5 pb-20 overflow-hidden">
           <Hero />
           <Suspense
             fallback={

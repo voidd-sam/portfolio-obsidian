@@ -1,5 +1,7 @@
+@import "@fontsource-variable/inter";
 @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lora:ital,wght@0,400..700;1,400..700&display=swap");
 @import "tailwindcss";
+@import "./obsidian.css";
 @plugin "@tailwindcss/typography";
 @font-face {
   font-family: "Amsterdam Handwriting";

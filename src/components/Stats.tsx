@@ -41,7 +41,6 @@ const gapFor = (cellSize: number) => Math.max(2, Math.round(cellSize / 4));
 const weeksFor = (months: number) =>
   Math.max(1, Math.ceil(months * WEEKS_PER_MONTH));
 
-
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const SPRING = { type: "spring", bounce: 0.2, duration: 0.62 } as const;
 const HEADER_SPRING = { ...SPRING, bounce: 0.45 } as const;
@@ -57,8 +56,18 @@ const LABEL_REVEAL = { duration: 0.4, ease: EASE_OUT } as const;
 const LEVELS = [0, 1, 2, 3, 4] as const;
 
 const MONTH_NAMES = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
 ];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -141,7 +150,6 @@ function toWeeks(contributions: Contribution[]) {
 
 // ─── Hooks ────────────────────────────────────────────────────────────────────
 
-
 function useGitHubUser(
   login?: string,
   onStateChange?: (loading: boolean, error: boolean) => void,
@@ -208,7 +216,7 @@ function useGitHubUser(
     return () => {
       active = false;
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [login]);
 
   return data;
@@ -288,7 +296,9 @@ const ContributionGrid = ({
   React.useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
-    const raf = requestAnimationFrame(() => { el.scrollLeft = el.scrollWidth; });
+    const raf = requestAnimationFrame(() => {
+      el.scrollLeft = el.scrollWidth;
+    });
     return () => cancelAnimationFrame(raf);
   }, [contributions]);
 
@@ -364,7 +374,6 @@ const ContributionGrid = ({
             </motion.div>
           )}
 
-
           {/* Contribution cells grid — columns = weeks, rows = days */}
           <div className="flex" style={{ gap }}>
             {visible.map((week, weekIndex) => (
@@ -374,7 +383,7 @@ const ContributionGrid = ({
                   <motion.div
                     key={day.date}
                     onPointerEnter={hover(day)}
-                    className="shrink-0 rounded-[2.5px] bg-border/60"
+                    className="shrink-0 rounded-[2.5px] bg-foreground/[0.07]"
                     style={{ width: cellSize, height: cellSize }}
                     initial={reduceMotion ? false : { opacity: 0, scale: 0.4 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -398,7 +407,11 @@ const ContributionGrid = ({
       {/* Hover tooltip — portalled to document.body */}
       <AnimatePresence>
         {hovered && (
-          <Tooltip key="tooltip" hovered={hovered} reduceMotion={reduceMotion} />
+          <Tooltip
+            key="tooltip"
+            hovered={hovered}
+            reduceMotion={reduceMotion}
+          />
         )}
       </AnimatePresence>
     </div>
@@ -448,7 +461,14 @@ const RepoRow = ({
         {repo.name}
       </span>
       <span className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden className="text-[#e3b341]">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden
+          className="text-[#e3b341]"
+        >
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
         </svg>
         {repo.count}
@@ -539,7 +559,10 @@ const GitHubActivity = ({
   }, [open, openProp, onOpenChange]);
 
   const needsFetch = !contributionsProp.length;
-  const fetched = useGitHubUser(needsFetch ? username : undefined, onStateChange);
+  const fetched = useGitHubUser(
+    needsFetch ? username : undefined,
+    onStateChange,
+  );
   const placeholder = React.useMemo(
     () => (username ? emptyDays(weeksFor(months)) : []),
     [username, months],
@@ -557,12 +580,15 @@ const GitHubActivity = ({
   const rowTransition = reduceMotion ? { duration: 0 } : ROW_SPRING;
 
   const kick = reduceMotion ? {} : { x: ROW_OFFSET, y: ROW_OFFSET };
-  const listMotion = React.useMemo(() => ({
-    initial: { opacity: 0, ...kick },
-    animate: { opacity: 1, x: 0, y: 0 },
-    exit: { opacity: 0, ...kick },
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [reduceMotion]);
+  const listMotion = React.useMemo(
+    () => ({
+      initial: { opacity: 0, ...kick },
+      animate: { opacity: 1, x: 0, y: 0 },
+      exit: { opacity: 0, ...kick },
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }),
+    [reduceMotion],
+  );
 
   const total = React.useMemo(
     () => contributions.reduce((sum, day) => sum + day.count, 0),
@@ -586,14 +612,14 @@ const GitHubActivity = ({
       columns * (cellSize + gap) - gap + CARD_PADDING,
     );
     return { width: calculatedWidth, ...style };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cellSize, months, contributions.length, style?.width]);
 
   return (
     <div
       data-slot="github-activity"
       className={cn(
-        "relative max-w-full overflow-hidden rounded-xl bg-card/70 p-3.5 text-foreground border border-dashed border-border/80 shadow-none transition-all duration-300",
+        "glass relative max-w-full overflow-hidden p-4 text-foreground transition-all duration-300",
         repos.length > 0 && "pb-[68px]",
         className,
       )}
@@ -601,7 +627,7 @@ const GitHubActivity = ({
       {...props}
     >
       {/* Heading: total contribution count + year */}
-      <p className="mb-3 text-sm font-medium text-foreground px-1 tracking-tight">
+      <p className="mb-3 px-1 text-[13px] font-normal text-foreground">
         {heading}
       </p>
 
@@ -624,10 +650,10 @@ const GitHubActivity = ({
           data-slot="github-activity-panel"
           data-state={open ? "open" : "closed"}
           className={cn(
-            "absolute inset-x-2.5 bottom-2.5 overflow-hidden bg-card/95 backdrop-blur-xl border border-border/80 shadow-none",
-            open && "top-2.5",
+            "absolute inset-x-0 bottom-0 overflow-hidden border-t border-white/10 bg-black/20 backdrop-blur-xl",
+            open && "top-0 bg-[#0a0a0a]/95",
           )}
-          style={{ borderRadius: 12 }}
+          style={{ borderRadius: 0 }}
           transition={transition}
         >
           <motion.div
@@ -700,24 +726,19 @@ const GitHubActivity = ({
 
 // ─── Stats (section wrapper) ──────────────────────────────────────────────────
 
-const Stats = () => {
-  return (
-    <section id="stats" className="w-full space-y-3">
-      <div className="flex flex-col gap-1 pb-3">
-        <p className="text-2xl font-light tracking-tight sm:text-3xl">
-          GitHub Activity
-        </p>
-      </div>
-
-      <GitHubActivity
-        username="voidd-sam"
-        cellSize={11}
-        months={12}
-        className="w-full"
-        style={{ width: "100%" }}
-      />
-    </section>
-  );
+const Stats = () => (
+  <section id="stats" className="w-full space-y-4">
+    <p className="section-title">GitHub Activity</p>
+    <GitHubActivity
+      username="voidd-sam"
+      cellSize={10}
+      months={12}
+      accent={["#0e4429", "#006d32", "#26a641", "#39d353"]}
+      className="w-full"
+      style={{ width: "100%" }}
+    />
+  </section>
+);
 };
 
 export default Stats;

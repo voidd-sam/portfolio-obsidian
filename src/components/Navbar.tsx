@@ -16,6 +16,31 @@ const themes = [
   { theme: "dark", icon: Moon },
 ];
 
+const ThemeSwitch = ({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (v: "light" | "dark" | "system") => void;
+}) => (
+  <Tabs
+    value={value}
+    onValueChange={(v) => onChange(v as "light" | "dark" | "system")}
+  >
+    <TabsList className="flex gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1">
+      {themes.map(({ theme, icon: Icon }) => (
+        <TabsTrigger
+          key={theme}
+          value={theme}
+          className="flex h-6 w-6 items-center justify-center rounded-full bg-transparent text-muted-foreground transition-colors duration-180 hover:text-foreground data-[state=active]:bg-white/10 data-[state=active]:text-foreground! data-[state=active]:shadow-none"
+        >
+          <Icon className="size-[15px]" />
+        </TabsTrigger>
+      ))}
+    </TabsList>
+  </Tabs>
+);
+
 const Navbar = () => {
   const location = useLocation();
   const { theme, setTheme } = useTheme();
@@ -23,135 +48,87 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex w-auto max-w-[90%] items-center justify-between gap-4 rounded-full border border-dashed border-white/10 bg-background/30 px-6 py-3 shadow-lg backdrop-blur-xl">
-      <div className="flex h-10 w-full items-center justify-between gap-4 px-2">
-        <Link
-          to="/"
-          onClick={() => setIsOpen(false)}
-          className="shrink-0 text-lg font-normal tracking-normal text-foreground sm:text-xl hover:opacity-80 transition-opacity"
-          style={{ fontFamily: "Amsterdam Handwriting" }}
-        >
-          @Sameerkhan
-        </Link>
-
-        {/* Desktop Nav */}
-        <div className="hidden sm:flex flex-1 items-center justify-end gap-1 pr-3">
-          {navItems.map(({ href, label }) => {
-            const isActive = location.pathname.startsWith(href);
-
-            const itemClass = `rounded-md px-3 py-2 text-base font-light transition-colors ${
-              isActive
-                ? "!text-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            }`;
-
-            return (
-              <Link key={label} to={href} className={itemClass}>
-                {label}
-              </Link>
-            );
-          })}
-        </div>
-
-        <div
-          className="hidden sm:block h-6 w-px shrink-0 bg-border/80 mx-2"
-          aria-hidden="true"
-        />
-
-        <div className="hidden sm:flex shrink-0 items-center">
-          <Tabs
-            value={currentTheme}
-            onValueChange={(v) => setTheme(v as "light" | "dark" | "system")}
+    <>
+      <nav className="nav-glass fixed top-7 left-1/2 z-50 flex h-[52px] w-[min(640px,calc(100%-24px))] -translate-x-1/2 items-center px-5 sm:px-6">
+        <div className="flex w-full items-center justify-between gap-3">
+          <Link
+            to="/"
+            onClick={() => setIsOpen(false)}
+            className="shrink-0 text-lg font-normal text-foreground transition-opacity hover:opacity-80 sm:text-xl"
+            style={{ fontFamily: "Amsterdam Handwriting" }}
           >
-            <TabsList className="flex rounded-full border border-dashed border-border/70 bg-muted/30 gap-1 p-1">
-              {themes.map(({ theme, icon: Icon }) => (
-                <TabsTrigger
-                  key={theme}
-                  value={theme}
-                  className="h-6 w-6 rounded-full flex items-center justify-center bg-transparent text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-background data-[state=active]:text-foreground! data-[state=active]:shadow-sm"
-                >
-                  <Icon className="size-[16px]" />
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
-        </div>
+            @Sameerkhan
+          </Link>
 
-        {/* Mobile Toggle Button */}
-        <button
-          className="relative w-9 h-9 flex sm:hidden items-center justify-center p-2 text-muted-foreground hover:text-foreground rounded-md hover:bg-muted/50 transition-colors duration-200"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle Menu"
-        >
-          <Menu
-            className={`absolute transition-all duration-200 ease-in-out ${
-              isOpen ? "opacity-0" : "opacity-100"
-            }`}
-            size={20}
-          />
-          <X
-            className={`absolute transition-all duration-300 ease-in-out ${
-              isOpen ? "opacity-100" : "opacity-0"
-            }`}
-            size={20}
-          />
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      <div
-        className={`sm:hidden absolute top-16 left-1/2 -translate-x-1/2 w-full max-w-[90%] border border-white/10 bg-background/50 backdrop-blur-xl px-4 py-4 flex flex-col gap-4 shadow-lg rounded-3xl transition-all ease-in-out duration-200 origin-top ${
-          isOpen
-            ? "opacity-100 translate-y-0 pointer-events-auto"
-            : "opacity-0 -translate-y-4 pointer-events-none"
-        }`}
-      >
-        <div className="flex flex-col gap-1">
-          {navItems.map(({ href, label }) => {
-            const isActive = location.pathname.startsWith(href);
-            const itemClass = `rounded-md px-3 py-2.5 text-base font-light tracking-tight transition-colors ${
-              isActive
-                ? "bg-accent/60 text-foreground"
-                : "text-muted-foreground hover:text-foreground hover:bg-accent/30"
-            }`;
-            return (
+          {/* Desktop links: centred */}
+          <div className="hidden flex-1 items-center justify-center gap-1 sm:flex">
+            {navItems.map(({ href, label }) => (
               <Link
                 key={label}
                 to={href}
-                onClick={() => setIsOpen(false)}
-                className={itemClass}
+                className="nav-link"
+                data-active={location.pathname.startsWith(href)}
               >
                 {label}
               </Link>
-            );
-          })}
-        </div>
+            ))}
+          </div>
 
-        <div className="h-px w-full bg-border/80" aria-hidden="true" />
+          <div
+            className="mx-1 hidden h-5 w-px shrink-0 bg-white/12 sm:block"
+            aria-hidden="true"
+          />
 
-        <div className="flex items-center justify-between px-1">
-          <span className="text-base font-light tracking-tight text-muted-foreground">
-            Theme
-          </span>
-          <Tabs
-            value={currentTheme}
-            onValueChange={(v) => setTheme(v as "light" | "dark" | "system")}
+          <div className="hidden shrink-0 sm:flex">
+            <ThemeSwitch value={currentTheme} onChange={setTheme} />
+          </div>
+
+          <button
+            className="relative flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors duration-180 hover:bg-white/[0.06] hover:text-foreground sm:hidden"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle Menu"
+            aria-expanded={isOpen}
           >
-            <TabsList className="flex rounded-full border border-dashed border-border/70 bg-muted/30 gap-1 p-1">
-              {themes.map(({ theme, icon: Icon }) => (
-                <TabsTrigger
-                  key={theme}
-                  value={theme}
-                  className="h-6 w-6 rounded-full flex items-center justify-center bg-transparent text-muted-foreground transition-colors hover:text-foreground data-[state=active]:bg-background data-[state=active]:text-foreground! data-[state=active]:shadow-sm"
-                >
-                  <Icon className="size-[16px]" />
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+            <Menu
+              className={`absolute transition-opacity duration-200 ${isOpen ? "opacity-0" : "opacity-100"}`}
+              size={20}
+            />
+            <X
+              className={`absolute transition-opacity duration-200 ${isOpen ? "opacity-100" : "opacity-0"}`}
+              size={20}
+            />
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile menu (sibling of nav so its blur can see the background) */}
+      <div
+        className={`nav-glass fixed top-[88px] left-1/2 z-50 flex w-[min(640px,calc(100%-24px))] -translate-x-1/2 origin-top flex-col gap-3 rounded-3xl p-4 transition-all duration-200 sm:hidden ${
+          isOpen
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-3 opacity-0"
+        }`}
+      >
+        <div className="flex flex-col gap-1">
+          {navItems.map(({ href, label }) => (
+            <Link
+              key={label}
+              to={href}
+              onClick={() => setIsOpen(false)}
+              className="nav-link !rounded-xl !px-3 !py-2.5 !text-sm"
+              data-active={location.pathname.startsWith(href)}
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+        <div className="h-px w-full bg-white/10" aria-hidden="true" />
+        <div className="flex items-center justify-between px-1">
+          <span className="text-sm text-muted-foreground">Theme</span>
+          <ThemeSwitch value={currentTheme} onChange={setTheme} />
         </div>
       </div>
-    </nav>
+    </>
   );
 };
 

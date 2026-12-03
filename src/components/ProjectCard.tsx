@@ -5,8 +5,16 @@ import type { Project } from "@/data/projects";
 import { useNavigate } from "react-router-dom";
 import { Pin } from "lucide-react";
 
-// Added isNew to the props
-const ProjectCard = ({ name, imgSrc, description, techStack, liveLink, githubLink, pinned, isNew }: Project & { isNew?: boolean }) => {
+const ProjectCard = ({
+  name,
+  imgSrc,
+  description,
+  techStack,
+  liveLink,
+  githubLink,
+  pinned,
+  isNew,
+}: Project & { isNew?: boolean }) => {
   const navigate = useNavigate();
   const slug = `/projects/${name.toLowerCase().replace(/\s+/g, "-")}`;
 
@@ -16,63 +24,62 @@ const ProjectCard = ({ name, imgSrc, description, techStack, liveLink, githubLin
       tabIndex={0}
       onClick={() => navigate(slug)}
       onKeyDown={(e) => e.key === "Enter" && navigate(slug)}
-      className="group flex flex-col gap-2 bg-card border border-dashed border-border/80 p-1.5 rounded-xl w-full overflow-hidden hover:bg-muted/20 transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-2xl hover:border-border group-hover/projects:opacity-50 hover:!opacity-100"
+      className="project-card group flex w-full cursor-pointer flex-col gap-2 overflow-hidden p-3"
     >
-      <div className="group/image rounded-lg overflow-hidden border border-border/80 bg-muted/30 relative">
-        {pinned && (
-          <span className="absolute top-2 left-2 z-10 text-[10px] tracking-widest uppercase text-foreground/60 border border-foreground/20 px-1.5 py-0.5 rounded-sm bg-background/50 backdrop-blur-sm">
-            Featured
-          </span>
-        )}
-        {isNew && (
-          <span className="absolute top-2 left-2 z-10 text-[10px] tracking-widest uppercase text-foreground/60 border border-foreground/20 px-1.5 py-0.5 rounded-sm bg-background/50 backdrop-blur-sm">
-            New
-          </span>
-        )}
+      <div className="relative overflow-hidden rounded-[14px] border border-white/10 bg-muted/30">
+        {pinned && <span className="thumb-pill">Featured</span>}
+        {!pinned && isNew && <span className="thumb-pill">New</span>}
         <img
           src={imgSrc}
           alt={name}
           loading="lazy"
-          className="rounded-lg w-full object-cover aspect-video transition-all duration-500 ease-out group-hover/image:blur-xs"
+          className="aspect-video w-full object-cover"
         />
       </div>
 
-      <div className="px-2 mt-4">
-        <div className="flex items-center gap-2 text-xl font-light tracking-tight">
-          {pinned && <Pin size={16} className="text-blue-500 shrink-0" />}
+      <div className="mt-3 px-1.5">
+        <div className="flex items-center gap-2 text-[17px] font-medium tracking-tight">
+          {pinned && <Pin size={15} className="shrink-0 text-[#c6c6c6]" />}
           <span>{name}</span>
         </div>
-        <p className="mt-1 text-sm text-muted-foreground line-clamp-2">{description}</p>
+        <p className="mt-1 line-clamp-2 text-[13px] leading-[1.5] text-muted-foreground">
+          {description}
+        </p>
       </div>
 
-      <div className="flex items-center gap-4 px-2 mt-4">
+      <div className="mt-3 flex items-center gap-4 px-1.5">
         {techStack.map((tech) => (
-          <TechIcon key={tech.name} item={tech} className="w-5 h-5" showTooltip />
+          <TechIcon
+            key={tech.name}
+            item={tech}
+            className="h-5 w-5"
+            showTooltip
+          />
         ))}
       </div>
 
-      <div className="w-full h-px bg-border mt-2 mb-1" />
+      <div className="mt-3 h-px w-full bg-white/10" />
 
-      <div className="flex items-center justify-between mt-1 px-2 pb-2">
+      <div className="flex items-center justify-between px-1.5 pb-1 pt-1 text-xs">
         <a
           href={liveLink}
           target="_blank"
           rel="noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 text-muted-foreground transition-colors duration-180 hover:text-foreground"
         >
-          <BiLink className="w-4 h-4" />
-          <span className="font-extralight">Live</span>
+          <BiLink className="h-4 w-4" />
+          Live
         </a>
         <a
           href={githubLink}
           target="_blank"
           rel="noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 text-muted-foreground transition-colors duration-180 hover:text-foreground"
         >
-          <LuGithub className="w-4 h-4" />
-          <span className="font-extralight">Github</span>
+          <LuGithub className="h-4 w-4" />
+          Github
         </a>
       </div>
     </div>
