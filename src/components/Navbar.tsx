@@ -68,7 +68,7 @@ const Navbar = () => {
               <Link
                 key={label}
                 to={href}
-                className="nav-link whitespace-nowrap"
+                className="nav-link whitespace-nowrap !text-base"
                 data-active={location.pathname.startsWith(href)}
               >
                 {label}
@@ -124,7 +124,7 @@ const Navbar = () => {
               key={label}
               to={href}
               onClick={() => setIsOpen(false)}
-              className="nav-link !rounded-xl !px-3 !py-2.5 !text-sm"
+              className="nav-link !rounded-xl !px-3 !py-2.5 !text-base"
               data-active={location.pathname.startsWith(href)}
             >
               {label}
@@ -135,7 +135,7 @@ const Navbar = () => {
         <div className="h-px w-full bg-white/10" aria-hidden="true" />
 
         <div className="flex items-center justify-between px-1">
-          <span className="text-sm text-muted-foreground">Theme</span>
+          <span className="text-base text-muted-foreground">Theme</span>
           <ThemeSwitch value={currentTheme} onChange={setTheme} />
         </div>
       </div>
