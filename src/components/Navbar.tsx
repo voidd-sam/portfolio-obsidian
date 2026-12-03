@@ -32,7 +32,7 @@ const ThemeSwitch = ({
         <TabsTrigger
           key={theme}
           value={theme}
-          className="flex h-6 w-6 items-center justify-center rounded-full bg-transparent text-muted-foreground transition-colors duration-180 hover:text-foreground data-[state=active]:bg-white/10 data-[state=active]:text-foreground! data-[state=active]:shadow-none"
+          className="flex h-6 w-6 items-center justify-center rounded-full bg-transparent text-muted-foreground transition-colors duration-180 hover:text-foreground data-[state=active]:bg-white/10 data-[state=active]:text-foreground! data-[state=active]:shadow-none dark:data-[state=active]:bg-white/10 dark:data-[state=active]:border-transparent"
         >
           <Icon className="size-[15px]" />
         </TabsTrigger>
