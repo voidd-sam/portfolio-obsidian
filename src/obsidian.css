@@ -286,18 +286,31 @@
       transparent 80%
     );
   }
-  /* Narrow screens: ribbons stay visible at the edges but fainter behind the content */
-  @media (max-width: 900px) {
-    .obs-half {
-      opacity: 0.55;
-    }
+  .obs-mobile {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100lvh; /* stable height: no jumping when the phone address bar hides */
+    background: url("/images/obsidian-bg-mobile.webp") center / cover no-repeat;
+    mix-blend-mode: screen;
+    opacity: 0.6; /* fainter behind content */
   }
-  @media (max-width: 600px) {
+  /* Portrait screens (phones, narrow windows): use the portrait image instead of the two halves */
+  @media (max-aspect-ratio: 1/1) {
     .obs-half {
-      opacity: 0.4;
+      display: none;
+    }
+    .obs-mobile {
+      display: block;
     }
     .obs-vignette {
-      background: rgba(5, 5, 5, 0.25);
+      background: radial-gradient(
+        ellipse 60% 80% at 50% 50%,
+        rgba(5, 5, 5, 0.45),
+        transparent 85%
+      );
     }
   }
 }

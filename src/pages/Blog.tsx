@@ -8,13 +8,13 @@ const Blog = () => {
   const navigate = useNavigate();
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col px-6 pt-6 pb-8 pt-28 sm:pb-12 space-y-6">
+    <main className="mx-auto flex w-full max-w-[820px] flex-col space-y-6 px-5 pb-12 pt-28">
       <FadeIn yOffset={10} duration={0.4}>
         <button
           onClick={() => navigate("/")}
-          className="flex w-fit items-center gap-3 text-md font-light tracking-tight text-muted-foreground cursor-pointer duration-200 hover:text-foreground"
+          className="nav-link -ml-3 flex w-fit cursor-pointer items-center gap-2"
         >
-          <ChevronLeft size={20} strokeWidth={2.25} /> Back to Home
+          <ChevronLeft size={16} strokeWidth={2.25} /> Back to Home
         </button>
       </FadeIn>
       <FadeIn
@@ -23,14 +23,12 @@ const Blog = () => {
         duration={0.5}
         className="flex flex-col gap-2"
       >
-        <h1 className="text-2xl font-light tracking-tight sm:text-3xl">
-          All Blogs
-        </h1>
-        <p className="text-muted-foreground font-light text-lg">
+        <h1 className="text-[26px] font-normal tracking-tight">All Blogs</h1>
+        <p className="text-sm text-muted-foreground">
           I like documenting things along the way -
         </p>
       </FadeIn>
-      <div className="flex flex-col gap-4 mt-6">
+      <div className="mt-4 flex flex-col gap-4">
         {blogs.map((blog, idx) => (
           <FadeIn key={blog.title} delay={0.15 + idx * 0.05} yOffset={20}>
             <BlogCard {...blog} />
