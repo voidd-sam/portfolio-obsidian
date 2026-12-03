@@ -254,53 +254,50 @@
     pointer-events: none;
     background: #050505;
   }
-  .obs-ribbons {
+  .obs-half {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background-image: url("/images/obsidian-bg.webp");
+    background-repeat: no-repeat;
+    background-size: auto 100%; /* scale by height so the ribbons keep their shape */
+    mix-blend-mode: screen; /* image black becomes the #050505 base */
+    opacity: 0.9;
   }
-  .obs-ambient {
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(
-        55% 40% at 85% 8%,
-        rgba(255, 255, 255, 0.06),
-        transparent 70%
-      ),
-      radial-gradient(
-        45% 40% at 8% 92%,
-        rgba(255, 255, 255, 0.05),
-        transparent 70%
-      );
+  .obs-left {
+    left: 0;
+    background-position: left center;
+    -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+  }
+  .obs-right {
+    right: 0;
+    background-position: right center;
+    -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 55%, transparent 100%);
   }
   .obs-vignette {
     position: absolute;
     inset: 0;
     background: radial-gradient(
-      ellipse 52% 75% at 50% 48%,
-      rgba(5, 5, 5, 0.9),
-      transparent 78%
+      ellipse 50% 80% at 50% 50%,
+      rgba(5, 5, 5, 0.55),
+      transparent 80%
     );
   }
-  .obs-drift-a {
-    animation: obs-drift 22s ease-in-out infinite alternate;
-  }
-  .obs-drift-b {
-    animation: obs-drift 17s ease-in-out infinite alternate-reverse;
-  }
-  @keyframes obs-drift {
-    from {
-      translate: 0 0;
-    }
-    to {
-      translate: 0 -16px;
+  /* Narrow screens: ribbons stay visible at the edges but fainter behind the content */
+  @media (max-width: 900px) {
+    .obs-half {
+      opacity: 0.55;
     }
   }
   @media (max-width: 600px) {
-    .obs-ribbons {
+    .obs-half {
       opacity: 0.4;
+    }
+    .obs-vignette {
+      background: rgba(5, 5, 5, 0.25);
     }
   }
 }

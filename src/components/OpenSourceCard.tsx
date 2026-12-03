@@ -2,52 +2,58 @@ import { Link } from "react-router-dom";
 import type { OpenSourceProject } from "@/data/opensource";
 import { GitPullRequest, CircleDot, ArrowUpRight } from "lucide-react";
 
+const Divider = () => (
+  <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+);
+
 const OpenSourceCard = ({ project }: { project: OpenSourceProject }) => {
+  const prs = project.prs.length;
+  const issues = project.issues.length;
+
   return (
     <Link
       to={`/opensource/${project.slug}`}
-      className="group flex flex-row items-stretch h-28 bg-card border border-dashed border-border/80 rounded-xl p-1.5 gap-2 hover:bg-muted/20 hover:border-border transition-all duration-200"
+      className="glass group flex items-center gap-4 p-4 transition-colors duration-250 hover:border-(--glass-border-hover)"
     >
-      <div className="flex flex-row items-stretch w-full">
-        {/* Square image panel */}
-        <div className="shrink-0 w-24 self-stretch flex items-center justify-center border-2 border-border rounded-xl group-hover:opacity-90 transition-opacity duration-200 p-1 sm:p-1 overflow-hidden">
-          <img
-            src={project.logoLight}
-            alt={project.name}
-            loading="lazy"
-            className="w-full h-full object-contain dark:hidden"
-          />
-          <img
-            src={project.logoDark}
-            alt={project.name}
-            loading="lazy"
-            className="hidden w-full h-full object-contain dark:block"
-          />
+      {/* Logo tile */}
+      <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-white/10 bg-card p-2">
+        <img
+          src={project.logoLight}
+          alt={project.name}
+          loading="lazy"
+          className="h-full w-full object-contain dark:hidden"
+        />
+        <img
+          src={project.logoDark}
+          alt={project.name}
+          loading="lazy"
+          className="hidden h-full w-full object-contain dark:block"
+        />
+      </div>
+
+      {/* Text */}
+      <div className="min-w-0 flex-1">
+        <div className="flex items-center gap-1.5">
+          <span className="truncate text-base font-normal tracking-tight text-foreground">
+            {project.name}
+          </span>
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/60 transition-transform duration-250 group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-foreground" />
         </div>
-
-        {/* Text content */}
-        <div className="flex flex-col justify-between flex-1 min-w-0 p-1.5 pl-4">
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-lg font-light tracking-tight text-foreground leading-tight">
-              {project.name}
-            </span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-muted-foreground/40 shrink-0 transition-all duration-200 group-hover:text-muted-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </div>
-          <p className="text-sm text-muted-foreground font-light line-clamp-2 leading-snug">
-            {project.description}
-          </p>
-
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1 text-xs tracking-wide text-muted-foreground/70">
-              <GitPullRequest className="w-3 h-3" />
-              {project.prs.length} PR{project.prs.length !== 1 ? "s" : ""}
-            </span>
-            <span className="w-px h-2.5 bg-border/60" />
-            <span className="flex items-center gap-1 text-xs tracking-wide text-muted-foreground/70">
-              <CircleDot className="w-3 h-3" />
-              {project.issues.length} Issue{project.issues.length !== 1 ? "s" : ""}
-            </span>
-          </div>
+        <p className="mt-0.5 line-clamp-1 text-[13px] leading-snug text-muted-foreground">
+          {project.description}
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground/80">
+          <span className="flex items-center gap-1">
+            <GitPullRequest className="h-3 w-3" />
+            {prs} PR{prs !== 1 ? "s" : ""}
+          </span>
+          <Divider />
+          <span className="flex items-center gap-1">
+            <CircleDot className="h-3 w-3" />
+            {issues} Issue{issues !== 1 ? "s" : ""}
+          </span>
+          <Divider />
+          <span>{prs + issues} Contributions</span>
         </div>
       </div>
     </Link>
