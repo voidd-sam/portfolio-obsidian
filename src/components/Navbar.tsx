@@ -50,8 +50,8 @@ const Navbar = () => {
   return (
     <>
       {/* Main Navbar */}
-      <nav className="nav-glass fixed left-1/2 top-7 z-50 flex h-[72px] w-[min(380px,calc(100%-24px))] -translate-x-1/2 items-center px-5 sm:px-6 md:w-max md:max-w-[calc(100vw-32px)]">
-        <div className="flex w-full items-center justify-between gap-3 md:w-auto md:justify-start md:gap-4">
+      <nav className="nav-glass fixed left-1/2 top-7 z-50 flex w-auto max-w-[90%] -translate-x-1/2 items-center rounded-full px-6 py-3">
+        <div className="flex h-10 w-full items-center justify-between gap-4 px-2 md:w-auto md:justify-start">
           {/* Logo */}
           <Link
             to="/"
@@ -82,7 +82,7 @@ const Navbar = () => {
             aria-hidden="true"
           />
 
-          {/* Theme Switcher - INSIDE MAIN NAVBAR */}
+          {/* Theme Switcher */}
           <div className="hidden shrink-0 items-center md:flex">
             <ThemeSwitch value={currentTheme} onChange={setTheme} />
           </div>
@@ -112,7 +112,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`nav-glass fixed left-1/2 top-[108px] z-50 flex w-[min(460px,calc(100%-24px))] -translate-x-1/2 origin-top flex-col gap-3 rounded-3xl p-4 transition-all duration-200 md:hidden ${
+        className={`nav-glass fixed left-1/2 top-[108px] z-50 flex w-full max-w-[90%] -translate-x-1/2 origin-top flex-col gap-3 rounded-3xl p-4 transition-all duration-200 md:hidden ${
           isOpen
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-3 opacity-0"
@@ -136,7 +136,6 @@ const Navbar = () => {
 
         <div className="flex items-center justify-between px-1">
           <span className="text-sm text-muted-foreground">Theme</span>
-
           <ThemeSwitch value={currentTheme} onChange={setTheme} />
         </div>
       </div>
