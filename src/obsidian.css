@@ -1,28 +1,35 @@
-/* ===== OBSIDIAN LIQUID: tokens, glass system, components ===== */
+/* ===== OBSIDIAN LIQUID: Enhanced Frost System ===== */
 
 /* Light-mode fallbacks (dark is the real theme) */
 :root {
-  --obs-dim: 0.6; /* ribbon brightness on wide screens (lower = dimmer) */
-  --obs-dim-portrait: 0.4; /* ribbon brightness on phones / portrait windows */
+  --obs-dim: 0.6;
+  --obs-dim-portrait: 0.4;
   --r-badge: 10px;
-  --r-btn: 999px; /* image shows pill buttons. Set to 12px for the spec's rounded rectangles */
+  --r-btn: 999px;
   --r-thumb: 14px;
   --r-card: 20px;
 
-  --glass-bg: rgba(255, 255, 255, 0.6);
-  --glass-bg-strong: rgba(255, 255, 255, 0.8);
-  --glass-bg-subtle: rgba(0, 0, 0, 0.04);
-  --glass-border: rgba(0, 0, 0, 0.1);
-  --glass-border-hover: rgba(0, 0, 0, 0.22);
-  --glass-border-subtle: rgba(0, 0, 0, 0.07);
-  --glass-highlight: rgba(255, 255, 255, 0.8);
-  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
-  --edge-top: rgba(0, 0, 0, 0.18);
-  --edge-mid: rgba(0, 0, 0, 0.03);
-  --edge-bot: rgba(0, 0, 0, 0.08);
-  --card-glass: rgba(255, 255, 255, 0.85);
+  /* ENHANCED FROST: Increased opacity values */
+  --glass-bg: rgba(255, 255, 255, 0.7); /* was 0.6 */
+  --glass-bg-strong: rgba(255, 255, 255, 0.85); /* was 0.8 */
+  --glass-bg-subtle: rgba(0, 0, 0, 0.06); /* was 0.04 */
+
+  /* ENHANCED BORDERS: More visible */
+  --glass-border: rgba(0, 0, 0, 0.15); /* was 0.1 */
+  --glass-border-hover: rgba(0, 0, 0, 0.28); /* was 0.22 */
+  --glass-border-subtle: rgba(0, 0, 0, 0.1); /* was 0.07 */
+
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.12); /* slightly stronger shadow */
+
+  --edge-top: rgba(0, 0, 0, 0.22); /* was 0.18 */
+  --edge-mid: rgba(0, 0, 0, 0.05); /* was 0.03 */
+  --edge-bot: rgba(0, 0, 0, 0.12); /* was 0.08 */
+
+  --card-glass: rgba(255, 255, 255, 0.9); /* was 0.85 */
   --card-glass-hover: #ffffff;
-  --nav-bg: rgba(255, 255, 255, 0.7);
+  --nav-bg: rgba(255, 255, 255, 0.75); /* was 0.7 */
+
   --btn-primary-bg: #111111;
   --btn-primary-fg: #ffffff;
   --btn-primary-hover: #2a2a2a;
@@ -30,7 +37,7 @@
   --avatar-bg: #ffffff;
 }
 
-/* Obsidian dark values. ":root.dark" beats the old ".dark" block in index.css */
+/* Obsidian dark values - ENHANCED FROST */
 :root.dark {
   --background: #050505;
   --foreground: #f5f5f5;
@@ -50,20 +57,27 @@
   --input: rgba(255, 255, 255, 0.15);
   --ring: rgba(255, 255, 255, 0.5);
 
-  --glass-bg: rgba(255, 255, 255, 0.035);
-  --glass-bg-strong: rgba(255, 255, 255, 0.065);
-  --glass-bg-subtle: rgba(255, 255, 255, 0.055);
-  --glass-border: rgba(255, 255, 255, 0.13);
-  --glass-border-hover: rgba(255, 255, 255, 0.25);
-  --glass-border-subtle: rgba(255, 255, 255, 0.08);
-  --glass-highlight: rgba(255, 255, 255, 0.12);
-  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-  --edge-top: rgba(255, 255, 255, 0.28);
-  --edge-mid: rgba(255, 255, 255, 0.04);
-  --edge-bot: rgba(255, 255, 255, 0.1);
-  --card-glass: rgba(18, 18, 18, 0.78);
-  --card-glass-hover: rgba(24, 24, 24, 0.86);
-  --nav-bg: rgba(15, 15, 15, 0.65);
+  /* ENHANCED DARK FROST: More opaque for better frost effect */
+  --glass-bg: rgba(255, 255, 255, 0.06); /* was 0.035 */
+  --glass-bg-strong: rgba(255, 255, 255, 0.1); /* was 0.065 */
+  --glass-bg-subtle: rgba(255, 255, 255, 0.08); /* was 0.055 */
+
+  /* STRONGER BORDERS for dark mode */
+  --glass-border: rgba(255, 255, 255, 0.18); /* was 0.13 */
+  --glass-border-hover: rgba(255, 255, 255, 0.32); /* was 0.25 */
+  --glass-border-subtle: rgba(255, 255, 255, 0.12); /* was 0.08 */
+
+  --glass-highlight: rgba(255, 255, 255, 0.18); /* was 0.12 */
+  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.45); /* was 0.35 */
+
+  --edge-top: rgba(255, 255, 255, 0.35); /* was 0.28 */
+  --edge-mid: rgba(255, 255, 255, 0.06); /* was 0.04 */
+  --edge-bot: rgba(255, 255, 255, 0.15); /* was 0.1 */
+
+  --card-glass: rgba(18, 18, 18, 0.85); /* was 0.78 */
+  --card-glass-hover: rgba(24, 24, 24, 0.92); /* was 0.86 */
+  --nav-bg: rgba(15, 15, 15, 0.75); /* was 0.65 */
+
   --btn-primary-bg: #eeeeee;
   --btn-primary-fg: #080808;
   --btn-primary-hover: #d9d9d9;
@@ -72,20 +86,21 @@
 }
 
 @layer components {
-  /* ---- Glass panel ---- */
+  /* ---- Glass panel - ENHANCED BLUR ---- */
   .glass,
   .project-card,
   .nav-glass {
     position: relative;
     background: var(--glass-bg);
-    -webkit-backdrop-filter: blur(24px);
-    backdrop-filter: blur(24px);
-    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(32px) saturate(180%); /* INCREASED: was 24px, added saturation */
+    backdrop-filter: blur(32px) saturate(180%); /* INCREASED: was 24px, added saturation */
+    border: 1.5px solid var(--glass-border); /* SLIGHTLY THICKER: was 1px */
     border-radius: var(--r-card);
     box-shadow:
       inset 0 1px 0 var(--glass-highlight),
       var(--glass-shadow);
   }
+
   .glass::before,
   .project-card::before,
   .nav-glass::before {
@@ -93,7 +108,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 1px;
+    padding: 1.5px; /* MATCHES BORDER: was 1px */
     background: linear-gradient(
       180deg,
       var(--edge-top),
@@ -107,24 +122,28 @@
     mask-composite: exclude;
     pointer-events: none;
   }
+
   .glass-strong {
     background: var(--glass-bg-strong);
   }
 
-  /* ---- Project card: same glass as .glass, plus the hover lift ---- */
+  /* ---- Project card with enhanced hover ---- */
   .project-card {
     transition:
       transform 250ms ease,
       border-color 250ms ease,
-      background 250ms ease;
+      background 250ms ease,
+      backdrop-filter 250ms ease; /* ADDED: smooth blur transition */
   }
   .project-card:hover {
     transform: translateY(-4px);
     border-color: var(--glass-border-hover);
     background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: blur(40px) saturate(200%); /* EVEN MORE FROST ON HOVER */
+    backdrop-filter: blur(40px) saturate(200%);
   }
 
-  /* ---- Navbar: same glass as .glass, pill shaped ---- */
+  /* ---- Navbar: enhanced frost ---- */
   .nav-glass {
     border-radius: 999px;
   }
@@ -143,7 +162,7 @@
     background: var(--glass-bg-subtle);
   }
 
-  /* ---- Small pieces (no blur on tiny elements = better performance) ---- */
+  /* ---- Small pieces - increased blur for better frost ---- */
   .tech-pill {
     display: inline-flex;
     align-items: center;
@@ -155,6 +174,8 @@
     border: 1px solid var(--glass-border-subtle);
     border-radius: var(--r-badge);
     color: var(--foreground);
+    -webkit-backdrop-filter: blur(16px); /* ADDED: small blur for pills */
+    backdrop-filter: blur(16px);
     transition:
       background 180ms ease,
       border-color 180ms ease;
@@ -178,8 +199,8 @@
     background: var(--glass-bg-strong);
     border: 1px solid var(--glass-border);
     border-radius: var(--r-badge);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(20px); /* INCREASED: was 14px */
+    backdrop-filter: blur(20px);
   }
 
   .btn-primary,
@@ -208,6 +229,8 @@
     background: var(--glass-bg-subtle);
     color: var(--foreground);
     border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(12px); /* ADDED: subtle blur on buttons */
+    backdrop-filter: blur(12px);
   }
   .btn-glass:hover {
     background: var(--glass-bg-strong);
@@ -254,8 +277,8 @@
     width: 50%;
     background-image: url("/images/obsidian-bg.webp");
     background-repeat: no-repeat;
-    background-size: auto 100%; /* scale by height so the ribbons keep their shape */
-    mix-blend-mode: screen; /* image black becomes the #050505 base */
+    background-size: auto 100%;
+    mix-blend-mode: screen;
     opacity: var(--obs-dim);
   }
   .obs-left {
@@ -285,12 +308,11 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 100lvh; /* stable height: no jumping when the phone address bar hides */
+    height: 100lvh;
     background: url("/images/obsidian-bg-mobile.webp") center / cover no-repeat;
     mix-blend-mode: screen;
     opacity: var(--obs-dim-portrait);
   }
-  /* Portrait screens (phones, narrow windows): use the portrait image instead of the two halves */
   @media (max-aspect-ratio: 1/1) {
     .obs-half {
       display: none;
