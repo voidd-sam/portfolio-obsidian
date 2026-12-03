@@ -2,6 +2,8 @@
 
 /* Light-mode fallbacks (dark is the real theme) */
 :root {
+  --obs-dim: 0.6; /* ribbon brightness on wide screens (lower = dimmer) */
+  --obs-dim-portrait: 0.4; /* ribbon brightness on phones / portrait windows */
   --r-badge: 10px;
   --r-btn: 999px; /* image shows pill buttons. Set to 12px for the spec's rounded rectangles */
   --r-thumb: 14px;
@@ -173,11 +175,11 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--foreground);
-    background: rgba(10, 10, 10, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
     border-radius: var(--r-badge);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
 
   .btn-primary,
@@ -254,7 +256,7 @@
     background-repeat: no-repeat;
     background-size: auto 100%; /* scale by height so the ribbons keep their shape */
     mix-blend-mode: screen; /* image black becomes the #050505 base */
-    opacity: 0.9;
+    opacity: var(--obs-dim);
   }
   .obs-left {
     left: 0;
@@ -286,7 +288,7 @@
     height: 100lvh; /* stable height: no jumping when the phone address bar hides */
     background: url("/images/obsidian-bg-mobile.webp") center / cover no-repeat;
     mix-blend-mode: screen;
-    opacity: 0.6; /* fainter behind content */
+    opacity: var(--obs-dim-portrait);
   }
   /* Portrait screens (phones, narrow windows): use the portrait image instead of the two halves */
   @media (max-aspect-ratio: 1/1) {
