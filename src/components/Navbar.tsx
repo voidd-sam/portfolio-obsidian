@@ -112,7 +112,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`nav-glass fixed left-1/2 top-[108px] z-50 flex w-[min(400px,calc(100%-24px))] -translate-x-1/2 origin-top flex-col gap-3 rounded-3xl p-4 transition-all duration-200 md:hidden ${
+        className={`nav-glass fixed left-1/2 top-[108px] z-50 flex w-[min(250px,calc(100%-24px))] -translate-x-1/2 origin-top flex-col gap-3 rounded-3xl p-4 transition-all duration-200 md:hidden ${
           isOpen
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-3 opacity-0"
