@@ -49,7 +49,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="nav-glass fixed top-7 left-1/2 z-50 flex h-[70px] w-[min(470px,calc(100%-24px))] -translate-x-1/2 items-center px-5 sm:px-6">
+      <nav className="nav-glass fixed top-7 left-1/2 z-50 flex h-[72px] w-[min(460px,calc(100%-24px))] -translate-x-1/2 items-center px-5 sm:px-6">
         <div className="flex w-full items-center justify-between gap-3">
           <Link
             to="/"
