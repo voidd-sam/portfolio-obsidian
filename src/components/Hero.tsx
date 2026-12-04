@@ -85,7 +85,7 @@ const Hero = () => {
           <div className="flex flex-wrap gap-3 pt-1">
             <a
               href="/contact"
-              className="glass inline-flex cursor-pointer items-center gap-2 bg-(--btn-primary-bg) px-5 py-3 text-[13px] font-medium leading-none text-(--btn-primary-fg) transition-colors duration-180 hover:bg-(--btn-primary-hover)"
+              className="glass inline-flex cursor-pointer items-center gap-2 rounded-(--r-card) px-5 py-3 text-[13px] font-medium leading-none transition-[border-color,background] duration-180 hover:border-(--glass-border-hover) hover:bg-(--glass-bg-strong)"
             >
               Get in Touch
               <ChevronRight size={14} strokeWidth={2.25} />
@@ -94,7 +94,7 @@ const Hero = () => {
               href="/Sameer-CV-DE.pdf"
               target="_blank"
               rel="noreferrer"
-              className="glass inline-flex cursor-pointer items-center gap-2 px-5 py-3 text-[13px] font-medium leading-none transition-[border-color,background] duration-180 hover:border-(--glass-border-hover) hover:bg-(--glass-bg-strong)"
+              className="glass inline-flex cursor-pointer items-center gap-2 rounded-(--r-card) px-5 py-3 text-[13px] font-medium leading-none transition-[border-color,background] duration-180 hover:border-(--glass-border-hover) hover:bg-(--glass-bg-strong)"
             >
               Resume
               <BookText size={15} />
