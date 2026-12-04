@@ -63,12 +63,12 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden shrink-0 items-center gap-1 md:flex">
+          <div className="hidden flex-1 items-center justify-end gap-1 pr-3 md:flex">
             {navItems.map(({ href, label }) => (
               <Link
                 key={label}
                 to={href}
-                className="nav-link whitespace-nowrap !text-base"
+                className="nav-link whitespace-nowrap !px-3 !py-2 !text-base !font-light"
                 data-active={location.pathname.startsWith(href)}
               >
                 {label}
@@ -78,7 +78,7 @@ const Navbar = () => {
 
           {/* Divider */}
           <div
-            className="hidden h-5 w-px shrink-0 bg-white/12 md:block"
+            className="mx-2 hidden h-6 w-px shrink-0 bg-white/12 md:block"
             aria-hidden="true"
           />
 
