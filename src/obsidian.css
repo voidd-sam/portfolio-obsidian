@@ -13,9 +13,9 @@
   ); /* buttons and chips; change only this to round them differently */
 
   /* ONE frost setting for everything */
-  --glass-blur: 32px;
+  --glass-blur: 20px;
   --glass-saturate: 180%;
-  --glass-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  --glass-filter: blur(var(--glass-blur));
 
   /* ENHANCED FROST: Increased opacity values */
   --glass-bg: rgba(255, 255, 255, 0.7);
@@ -320,6 +320,7 @@
     overflow: hidden;
     pointer-events: none;
     background: #050505;
+    transform: translateZ(0);
   }
   .obs-half {
     position: absolute;
@@ -329,7 +330,6 @@
     background-image: url("/images/obsidian-bg.webp");
     background-repeat: no-repeat;
     background-size: auto 100%;
-    mix-blend-mode: screen;
     opacity: var(--obs-dim);
   }
   .obs-left {
@@ -361,7 +361,6 @@
     right: 0;
     height: 100lvh;
     background: url("/images/obsidian-bg-mobile.webp") center / cover no-repeat;
-    mix-blend-mode: screen;
     opacity: var(--obs-dim-portrait);
   }
   @media (max-aspect-ratio: 1/1) {
