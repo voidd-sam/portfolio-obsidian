@@ -19,10 +19,7 @@ const SkillRow = memo(
         }`}
       >
         {[...skills, ...skills].map((skill, i) => (
-          <span
-            key={`${skill.name}-${i}`}
-            className="tech-pill whitespace-nowrap px-4 py-2 text-[13px]"
-          >
+          <span key={`${skill.name}-${i}`} className="chip-glass">
             <TechIcon item={skill} className="w-4 h-4" />
             {skill.name}
           </span>

@@ -26,7 +26,7 @@ const SkillSection = () => {
           {skillRows.map((row, index) => (
             <div key={index} className="flex flex-wrap gap-2 sm:gap-3">
               {row.items.map((skill) => (
-                <span key={skill.name} className="tech-pill">
+                <span key={skill.name} className="chip-glass">
                   <TechIcon item={skill} className="h-4 w-4" />
                   {skill.name}
                 </span>
