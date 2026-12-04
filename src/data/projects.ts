@@ -17,7 +17,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: "SHP",
-    imgSrc: "/projects/shp-banner.png",
+    imgSrc: "/projects/shp-banner.webp",
     pinned: true,
     description:
       "A self dbt pipeline which heals on its own after breaking/anomaly in entire dbt pipeline anywhere or in databse using a llm which inspect and correct anomaly then opens a Pull Request for review.",
@@ -44,7 +44,7 @@ export const projects: Project[] = [
   },
   {
     name: "Llm Gateway",
-    imgSrc: "/projects/llm-gateway-banner.png",
+    imgSrc: "/projects/llm-gateway-banner.webp",
     description:
       "API gateway middleware that routes requests by complexity, serves duplicates from a semantic cache, and redacts PII before transmission.",
     about:
@@ -70,7 +70,7 @@ export const projects: Project[] = [
   },
   {
     name: "Anomaly Engine",
-    imgSrc: "/projects/anomaly-banner.png",
+    imgSrc: "/projects/anomaly-banner.webp",
     description:
       "An event driven streaming pipeline that scores live user behavior in milliseconds and dispatches an automated language model to investigate flagged anomalies.",
     about:
@@ -96,7 +96,7 @@ export const projects: Project[] = [
   },
   {
     name: "Ly-ric",
-    imgSrc: "/projects/lyric-banner.png",
+    imgSrc: "/projects/lyric-banner.webp",
     description: "A simple terminal (TUI) music player ",
     about:
       "A terminal-based YouTube Music player with synced lyrics, radio-style autoplay and vim-style controls. Built with Python, mpv and YouTube Music's recommendation engine.",
@@ -114,7 +114,7 @@ export const projects: Project[] = [
   },
   {
     name: "lace-hyprland",
-    imgSrc: "/projects/lace-hyprland-banner.png",
+    imgSrc: "/projects/lace-hyprland-banner.webp",
     description:
       "A complete hyprland desktop configuration featuring a unified color palette, glassmorphism effects, and pre-configured core utilities.",
     about: "A hyprland setup for arch linux with all essentail config ",
@@ -136,7 +136,7 @@ export const projects: Project[] = [
   },
   {
     name: "wtree",
-    imgSrc: "/projects/wtree-banner.png",
+    imgSrc: "/projects/wtree-banner.webp",
     description:
       "A tree file stucture for linux written in rust for termianl with zero dependency tiny size (around 320kb) and yes it looks cool on terminal",
     about:
