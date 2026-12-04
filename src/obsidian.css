@@ -9,7 +9,7 @@
   --r-thumb: 14px;
   --r-card: 20px;
   --r-control: var(
-    --r-card
+    --r-badge
   ); /* buttons and chips; change only this to round them differently */
 
   /* ONE frost setting for everything */
