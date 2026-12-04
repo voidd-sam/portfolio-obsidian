@@ -13,7 +13,7 @@
   ); /* buttons and chips; change only this to round them differently */
 
   /* ONE frost setting for everything */
-  --glass-blur: 10px;
+  --glass-blur: 5px;
   --glass-saturate: 180%;
   --glass-filter: blur(var(--glass-blur));
 
