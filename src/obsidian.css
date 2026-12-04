@@ -15,7 +15,7 @@
   /* ONE frost setting for everything */
   --glass-blur: 20px;
   --glass-saturate: 180%;
-  --glass-filter: blur(var(--glass-blur));
+  --glass-filter: none;
 
   /* ENHANCED FROST: Increased opacity values */
   --glass-bg: rgba(255, 255, 255, 0.7);
