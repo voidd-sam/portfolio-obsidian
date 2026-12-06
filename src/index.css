@@ -6,6 +6,7 @@
 @font-face {
   font-family: "Amsterdam Handwriting";
   src: url("/fonts/amsterdam-handwriting.ttf") format("truetype");
+  font-display: swap;
 }
 
 @custom-variant dark (&:is(.dark *));
