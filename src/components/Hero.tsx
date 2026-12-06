@@ -22,7 +22,7 @@ const Hero = () => {
         >
           <div className="avatar-ring shrink-0 transform-gpu">
             <img
-              src={`${import.meta.env.BASE_URL}images/sam.png`}
+              src={`${import.meta.env.BASE_URL}images/sam.webp`}
               alt="profile"
               decoding="async"
               className="block h-[104px] w-[104px] object-cover object-center sm:h-[130px] sm:w-[130px]"
