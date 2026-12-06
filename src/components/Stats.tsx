@@ -374,44 +374,39 @@ const ContributionGrid = ({
             </motion.div>
           )}
 
-          {/* Contribution cells grid — columns = weeks, rows = days */}
+          {/* Contribution cells grid — columns = weeks, rows = days.
+              Only the 53 columns animate; the 371 cells are plain elements (cheap). */}
           <div className="flex" style={{ gap }}>
             {visible.map((week, weekIndex) => (
-              <div key={weekIndex} className="flex flex-col" style={{ gap }}>
-                {week.map((day) => (
-                  // Outer div is the empty-state bg; inner div overlays the accent color
-                  <motion.div
-                    key={day.date}
+              <motion.div
+                key={weekIndex}
+                className="flex flex-col"
+                style={{ gap }}
+                initial={reduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{
+                  ...CELL_FADE,
+                  delay: reduceMotion ? 0 : weekIndex * COLUMN_STAGGER,
+                }}
+              >
+                {week.map((day, dayIndex) => (
+                  <div
+                    key={dayIndex}
                     onPointerEnter={hover(day)}
-                    className="shrink-0 rounded-[2.5px]"
-                    whileHover={
-                      reduceMotion
-                        ? undefined
-                        : {
-                            scale: 1.18,
-                            filter:
-                              "drop-shadow(0 0 5px var(--github-cell-glow))",
-                          }
-                    }
+                    className="shrink-0 rounded-[2.5px] transition-transform duration-150 hover:scale-[1.18] hover:shadow-[0_0_5px_var(--github-cell-glow)]"
                     style={{
                       width: cellSize,
                       height: cellSize,
                       backgroundColor: "var(--github-cell-empty)",
-                    }}
-                    initial={reduceMotion ? false : { opacity: 0, scale: 0.4 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{
-                      ...CELL_FADE,
-                      delay: reduceMotion ? 0 : weekIndex * COLUMN_STAGGER,
                     }}
                   >
                     <div
                       className="h-full w-full rounded-[2.5px]"
                       style={scale[day.level] ?? scale[0]}
                     />
-                  </motion.div>
+                  </div>
                 ))}
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -632,13 +627,19 @@ const GitHubActivity = ({
     <div
       data-slot="github-activity"
       className={cn(
-        "glass relative max-w-full overflow-hidden p-4 text-foreground transition-all duration-300",
+        "relative isolate max-w-full overflow-hidden rounded-(--r-card) p-4 text-foreground transition-all duration-300",
         repos.length > 0 && "pb-[68px]",
         className,
       )}
       style={finalStyle}
       {...props}
     >
+      {/* Glass lives on its own static layer, so the moving squares never force the blur to redraw */}
+      <div
+        aria-hidden="true"
+        className="glass pointer-events-none absolute inset-0 -z-10"
+      />
+
       {/* Heading: total contribution count + year */}
       <p className="mb-3 px-1 text-[13px] font-normal text-foreground">
         {heading}
@@ -663,7 +664,7 @@ const GitHubActivity = ({
           data-slot="github-activity-panel"
           data-state={open ? "open" : "closed"}
           className={cn(
-            "absolute inset-x-0 bottom-0 overflow-hidden border-t border-white/10 bg-black/20 backdrop-blur-xl",
+            "absolute inset-x-0 bottom-0 overflow-hidden border-t border-white/10 bg-black/20",
             open && "top-0 bg-[#0a0a0a]/95",
           )}
           style={{ borderRadius: 0 }}
