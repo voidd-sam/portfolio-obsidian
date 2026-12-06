@@ -745,7 +745,7 @@ const Stats = () => (
     <p className="section-title">GitHub Activity</p>
     <GitHubActivity
       username="voidd-sam"
-      cellSize={12}
+      cellSize={11}
       months={12}
       accent={[
         "var(--github-level-1)",
