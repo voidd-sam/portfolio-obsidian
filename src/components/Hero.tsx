@@ -35,9 +35,9 @@ const Hero = () => {
             />
           </div>
           <div className="flex flex-col justify-center gap-3">
-            <h1 className="flex items-center gap-2.5 text-[26px] font-medium tracking-tight text-foreground sm:text-[28px]">
+            <h1 className="flex items-center gap-3 text-[26px] font-medium tracking-tight text-foreground sm:text-[28px]">
               Sameer Khan
-              <BrandMark className="h-5 w-auto shrink-0 text-muted-foreground opacity-70" />
+              <BrandMark className="h-6 w-auto shrink-0 translate-x0.5 opacity-90" />
             </h1>
             <div className="flex items-center gap-3 sm:gap-4">
               {socials.map(({ name, icon, darkIcon, href }) => (
