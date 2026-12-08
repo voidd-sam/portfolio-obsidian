@@ -1,4 +1,4 @@
-httpsUser-agent: *
+User-agent: *
 Allow: /
 
 Sitemap: https://sameer-khan.xyz/sitemap.xml

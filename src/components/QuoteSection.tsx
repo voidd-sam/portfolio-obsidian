@@ -1,7 +1,7 @@
 import { quotes } from "@/data/quote";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-
+import "@fontsource/lora/400-italic.css";
 
 const QuoteSection = () => {
   const [index, setIndex] = useState(0);
@@ -17,8 +17,6 @@ const QuoteSection = () => {
 
   return (
     <>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Lora:ital@0;1&display=swap');`}</style>
-
       {/* Separator */}
       <div className="flex items-center justify-center gap-3 px-6 mt-8">
         <span className="flex-1 h-px bg-border/60" />
@@ -60,8 +58,6 @@ const QuoteSection = () => {
             </motion.div>
           </AnimatePresence>
         </div>
-
-        
       </section>
     </>
   );
