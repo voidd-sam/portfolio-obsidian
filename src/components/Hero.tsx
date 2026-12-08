@@ -66,7 +66,7 @@ const Hero = () => {
               Yep, that sounds boring.
             </span>
           </h1>
-          <p className="text-sm font-normal leading-[1.6] text-muted-foreground">
+          <p className="text-sm font-normal leading-[2.6] text-muted-foreground">
             Anyway...i like creating automated systems, and specialised in{" "}
             <span className="inline align-middle">
               {skills.map((skill) => (
