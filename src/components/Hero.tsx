@@ -20,7 +20,7 @@ const Hero = () => {
           variants={itemVariants}
           className="flex items-center gap-4 sm:gap-6"
         >
-          <div className="avatar-ring shrink-0 transform-gpu">
+          <div className="shrink-0 transform-gpu overflow-hidden rounded-full">
             <img
               src={`${import.meta.env.BASE_URL}images/sam.webp`}
               alt="profile"
