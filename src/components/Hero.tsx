@@ -66,15 +66,15 @@ const Hero = () => {
               Yep, that sounds boring.
             </span>
           </h1>
-          <p className="text-xl font-normal leading-[1.6] text-muted-foreground">
+          <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             Anyway...i like creating automated systems, and specialised in{" "}
-            <span className="inline align-middle">
+            <span className="inline items-center gap-2 align-middle">
               {skills.map((skill) => (
                 <span
                   key={skill.name}
-                  className="tech-pill mr-1.5 mb-1.5 align-middle"
+                  className="bg-card ml-1 inline-flex items-center gap-1.5 rounded-md border border-dashed border-transparent px-2 py-1 text-xs text-foreground sm:px-2.5 sm:text-sm
                 >
-                  <TechIcon item={skill} className="h-4 w-4" />
+                  <TechIcon item={skill} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                   {skill.name}
                 </span>
               ))}
