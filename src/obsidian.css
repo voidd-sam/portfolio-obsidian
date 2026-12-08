@@ -227,7 +227,7 @@
     box-shadow: inset 0 1px 0 var(--glass-highlight); /* no big drop shadow: many chips would smear */
   }
 
-  /* ---- Hero technology pills: UNCHANGED ---- */
+  /* ---- Hero technology pills ---- */
   .tech-pill {
     display: inline-flex;
     align-items: center;

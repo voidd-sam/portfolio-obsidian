@@ -1,5 +1,3 @@
-// Landscape screens: one image shown as two edge-pinned halves.
-// Portrait screens (phones, narrow windows): a dedicated portrait image.
 export default function ObsidianBackground() {
   return (
     <div className="obs-bg hidden dark:block" aria-hidden="true">

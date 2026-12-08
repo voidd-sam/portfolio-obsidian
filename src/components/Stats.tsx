@@ -738,7 +738,7 @@ const GitHubActivity = ({
   );
 };
 
-// ─── Stats (section wrapper) ──────────────────────────────────────────────────
+// ─── Stats ──────────────────────────────────────────────────
 
 const Stats = () => (
   <section id="stats" className="w-full space-y-4">
