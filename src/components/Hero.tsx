@@ -9,7 +9,10 @@ import { containerVariants, itemVariants } from "@/lib/motionVariants";
 
 const Hero = () => {
   return (
-    <section className="flex flex-col justify-center pt-[112px] pb-2" id="home">
+    <section
+      className="flex flex-col justify-center pt-[144px] pb-2 sm:pt-[160px]"
+      id="home"
+    >
       <motion.div
         variants={containerVariants}
         initial="hidden"
