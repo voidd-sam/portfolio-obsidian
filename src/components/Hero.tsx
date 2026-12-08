@@ -25,9 +25,9 @@ const Hero = () => {
               src={`${import.meta.env.BASE_URL}images/sam.webp`}
               alt="profile"
               decoding="async"
-              width={160}
-              height={160}
-              className="block h-35 w-35 shrink-0 object-cover object-center sm:h-40 sm:w-40"
+              width={130}
+              height={130}
+              className="block h-[104px] w-[104px] object-cover object-center sm:h-[130px] sm:w-[130px]"
             />
           </div>
           <div className="flex flex-col justify-center gap-3">
