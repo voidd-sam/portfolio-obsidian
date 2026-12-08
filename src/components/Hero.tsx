@@ -31,12 +31,12 @@ const Hero = () => {
           <div className="flex flex-col justify-center gap-3">
             <h1 className="flex items-center gap-2 text-[26px] font-medium tracking-tight text-foreground sm:text-[28px]">
               Sameer Khan
-              <BadgeCheck
+              {/* <BadgeCheck
                 color="#ffffff"
                 fill="#3b82f6"
                 size={22}
                 className="shrink-0"
-              />
+              /> */}
             </h1>
             <div className="flex items-center gap-3 sm:gap-4">
               {socials.map(({ name, icon, darkIcon, href }) => (
