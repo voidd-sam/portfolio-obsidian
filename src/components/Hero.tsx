@@ -25,18 +25,14 @@ const Hero = () => {
               src={`${import.meta.env.BASE_URL}images/sam.webp`}
               alt="profile"
               decoding="async"
+              width={130}
+              height={130}
               className="block h-[104px] w-[104px] object-cover object-center sm:h-[130px] sm:w-[130px]"
             />
           </div>
           <div className="flex flex-col justify-center gap-3">
             <h1 className="flex items-center gap-2 text-[26px] font-medium tracking-tight text-foreground sm:text-[28px]">
               Sameer Khan
-              {/* <BadgeCheck
-                color="#ffffff"
-                fill="#3b82f6"
-                size={22}
-                className="shrink-0"
-              /> */}
             </h1>
             <div className="flex items-center gap-3 sm:gap-4">
               {socials.map(({ name, icon, darkIcon, href }) => (
@@ -51,7 +47,7 @@ const Hero = () => {
                     icon={icon}
                     darkIcon={darkIcon}
                     alt={name}
-                    className="h-5 w-5 sm:h-[22px] sm:w-[22px]"
+                    className="h-6 w-6 sm:h-7 sm:w-7"
                   />
                 </a>
               ))}
@@ -60,12 +56,12 @@ const Hero = () => {
         </motion.div>
 
         <motion.div variants={itemVariants} className="space-y-5">
-          <h1 className="text-[1.6rem] font-normal leading-[1.3] tracking-tight text-foreground sm:text-[30px]">
+          <h2 className="text-[1.7rem] font-normal leading-[1.3] tracking-tight text-foreground sm:text-[2rem] md:text-[2.15rem]">
             Data Engineer/Analyst -{" "}
-            <span className="font-light text-[#858585]">
+            <span className="font-light text-muted-foreground">
               Yep, that sounds boring.
             </span>
-          </h1>
+          </h2>
           <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             Anyway...i like creating automated systems, and specialised in{" "}
             <span className="inline align-middle">
