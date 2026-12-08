@@ -1,4 +1,4 @@
-import { BadgeCheck, BookText, ChevronRight } from "lucide-react";
+// import { BadgeCheck, BookText, ChevronRight } from "lucide-react";
 import TechIcon from "./helpers/TechIcon";
 import { skills } from "@/data/tech";
 import { socials } from "@/data/socials";
