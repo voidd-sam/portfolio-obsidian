@@ -4,7 +4,6 @@ import { skills } from "@/data/tech";
 import { socials } from "@/data/socials";
 import SocialIcon from "./helpers/SocialIcon";
 import { motion } from "framer-motion";
-import BrandMark from "./helpers/BrandMark";
 
 import { containerVariants, itemVariants } from "@/lib/motionVariants";
 
@@ -35,9 +34,8 @@ const Hero = () => {
             />
           </div>
           <div className="flex flex-col justify-center gap-3">
-            <h1 className="flex items-center gap-3.5 text-[26px] font-medium tracking-tight text-foreground sm:text-[28px]">
+            <h1 className="text-[26px] font-medium tracking-tight text-foreground sm:text-[28px]">
               Sameer Khan
-              <BrandMark className="h-8 w-auto shrink-0 translate-x-1.5 opacity-95" />
             </h1>
             <div className="flex items-center gap-3 sm:gap-4">
               {socials.map(({ name, icon, darkIcon, href }) => (
