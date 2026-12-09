@@ -1,4 +1,4 @@
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/geist";
 @import "tailwindcss";
 @import "./obsidian.css";
 @plugin "@tailwindcss/typography";
@@ -338,6 +338,6 @@
 
 @layer base {
   html {
-    font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+    font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   }
 }
