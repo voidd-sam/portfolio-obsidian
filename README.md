@@ -2,9 +2,11 @@
 
 # Portfolio
 
-A modern personal portfolio built with React, Vite, and TypeScript. This project features a floating liquid-glass navbar, dynamic GitHub activity tracking via secure serverless APIs, and a blog section.
-</div>
+<img src="public/portfolio.svg" alt="logo" width="250">
 
+> A modern personal portfolio built with React, Vite, and TypeScript. This project features a floating liquid-glass navbar, dynamic GitHub activity tracking via secure serverless APIs, and a blog section.
+
+</div>
 
 **Live at:** [sameer-khan.xyz](https://sameer-khan.xyz)
 
@@ -65,11 +67,13 @@ This project requires both the frontend and a local backend server (for the GitH
 You will need two terminal windows.
 
 **Terminal 1 (Frontend):**
+
 ```bash
 npm run dev
 ```
 
 **Terminal 2 (Backend API):**
+
 ```bash
 vercel dev --listen 3000
 ```
@@ -82,15 +86,15 @@ Visit `http://localhost:5173` to view the application.
 
 To run the GitHub activity API locally, you will need the following environment variables in your `.env` file:
 
-| Variable | Description |
-| :--- | :--- |
+| Variable       | Description                                                                                     |
+| :------------- | :---------------------------------------------------------------------------------------------- |
 | `GITHUB_TOKEN` | A GitHub Personal Access Token used to increase API rate limits from 60 to 5,000 requests/hour. |
 
 ---
 
 ## Deployment
 
-This project is configured for seamless deployment on Vercel. 
+This project is configured for seamless deployment on Vercel.
 
 1. Push your code to GitHub.
 2. Import the repository into Vercel.
@@ -117,10 +121,7 @@ This project is configured for seamless deployment on Vercel.
 
 ---
 
-
-
 ###### Credit- [/CharanMunur](https://github.com/CharanMunur/Portfolio)
-
 
 <div align="center">
 
