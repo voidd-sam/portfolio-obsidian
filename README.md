@@ -66,8 +66,8 @@ The token stays on the server. Successful responses are cached for one hour on V
 ### Installation
 
 ```bash
-git clone https://github.com/sam-k99/Portfolio-M.git
-cd Portfolio-M
+git clone https://github.com/voidd-sam/Portfolio-obsidian.git
+cd Portfolio-obsidian
 npm install
 ```
 
