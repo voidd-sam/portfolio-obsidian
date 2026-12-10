@@ -7,7 +7,7 @@
 
 > A personal portfolio built with React, Vite, and TypeScript, with pages for projects, open source work, blog posts, and contact details.
 
-Live at- sameer-khan.xyz
+**Live at:** [sameer-khan.xyz](https://sameer-khan.xyz)
 
 </div>
 
