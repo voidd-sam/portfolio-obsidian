@@ -1,7 +1,7 @@
 <div align="center">
 
-<h1>
-  <img src="public/portfolio.svg" alt="logo" width="60" align="center">
+<h1 align="center">
+  <img src="public/portfolio.svg" alt="logo" width="60" align="absmiddle">
   Portfolio
 </h1>
 
