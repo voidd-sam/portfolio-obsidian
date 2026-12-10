@@ -5,19 +5,9 @@
   Portfolio
 </h1>
 
-<p>A personal portfolio built with React, Vite, and TypeScript, with pages for projects, open source work, blog posts, and contact details.</p>
+> A personal portfolio built with React, Vite, and TypeScript, with pages for projects, open source work, blog posts, and contact details.
 
-<p>
-  <a href="https://sameer-khan.xyz">Live site</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#local-development">Local development</a> ·
-  <a href="#deployment">Deployment</a>
-</p>
-
-![React](https://img.shields.io/badge/React-19-20232a?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-6-3178c6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-0f172a?logo=tailwindcss)
+Live at- sameer-khan.xyz
 
 </div>
 
@@ -40,7 +30,7 @@
 ## Features
 
 - **Navbar:** Floating frosted-glass bar with dashed borders and a pill-shaped menu on mobile. The name is set in Amsterdam Handwriting.
-- **GitHub activity:** Contribution graph for the last year and up to six repositories, ranked by stars among the 20 most recently pushed. Forks and archived repositories are excluded.
+- **GitHub activity:** Contribution graph for the last year and up to six repositories
 - **Content pages:** List and detail pages for projects, open source work, and blog posts.
 - **Markdown blog:** Posts are written in Markdown, with GitHub Flavored Markdown support.
 - **Themes:** System, light, and dark modes.
