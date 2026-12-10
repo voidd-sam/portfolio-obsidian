@@ -135,6 +135,6 @@ This project is configured for seamless deployment on Vercel.
 <div align="center">
 
   <sub> 
-    Thanks for stoping by. <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Animals/Bear.png" alt="Bear" width="30" height="25" />
+    Thanks for stoping by. <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Animals/Bear.png" alt="Bear" width="30" height="30" />
   </sub>
 </div>
