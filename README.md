@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/portfolio.svg" alt="logo" width="100"> # Portfolio
+<img src="public/portfolio.svg" alt="logo" width="70"> # Portfolio
 
 > A modern personal portfolio built with React, Vite, and TypeScript. This project features a floating liquid-glass navbar, dynamic GitHub activity tracking via secure serverless APIs, and a blog section.
 
