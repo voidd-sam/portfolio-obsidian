@@ -85,7 +85,11 @@ const Hero = () => {
           <div className="flex flex-wrap gap-3 pt-1">
             <Link to="/contact" className="btn-glass">
               Get in Touch
-              <ChevronRight size={14} strokeWidth={2.25} />
+              <ChevronRight
+                className="nudge-right"
+                size={14}
+                strokeWidth={2.25}
+              />
             </Link>
             <a
               href="/Sameer_DE.pdf"
