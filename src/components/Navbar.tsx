@@ -50,7 +50,7 @@ const Navbar = () => {
   return (
     <>
       {/* Main Navbar */}
-      <nav className="nav-glass fixed left-1/2 top-7 z-50 flex w-auto max-w-[70%] -translate-x-1/2 items-center rounded-full px-6 py-3">
+      <nav className="nav-glass fixed left-1/2 top-7 z-50 flex w-auto max-w-[80%] -translate-x-1/2 items-center rounded-full px-6 py-3">
         <div className="flex h-10 w-full items-center justify-between gap-4 px-2 md:w-auto md:justify-start">
           {/* Logo */}
           <Link
