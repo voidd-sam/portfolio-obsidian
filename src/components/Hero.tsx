@@ -4,6 +4,7 @@ import { skills } from "@/data/tech";
 import { socials } from "@/data/socials";
 import SocialIcon from "./helpers/SocialIcon";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 import { containerVariants, itemVariants } from "@/lib/motionVariants";
 
@@ -82,10 +83,10 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
-            <a href="/contact" className="btn-glass">
+            <Link to="/contact" className="btn-glass">
               Get in Touch
               <ChevronRight size={14} strokeWidth={2.25} />
-            </a>
+            </Link>
             <a
               href="/Sameer_DE.pdf"
               target="_blank"
