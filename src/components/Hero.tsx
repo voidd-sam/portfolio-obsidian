@@ -87,7 +87,7 @@ const Hero = () => {
               <ChevronRight size={14} strokeWidth={2.25} />
             </a>
             <a
-              href="/Sameer-CV-DE.pdf"
+              href="/Sameer_DE.pdf"
               target="_blank"
               rel="noreferrer"
               className="btn-glass"
