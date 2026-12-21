@@ -19,7 +19,7 @@ const BlogCard = ({
       tabIndex={0}
       onClick={() => navigate(slug)}
       onKeyDown={(e) => e.key === "Enter" && navigate(slug)}
-      className="glass group flex w-full cursor-pointer flex-col gap-3 overflow-hidden p-5 transition-[transform,border-color,background] duration-250 hover:-translate-y-1 hover:border-(--glass-border-hover) hover:bg-(--glass-bg-strong)"
+      className="glass group flex w-full cursor-pointer flex-col gap-3 overflow-hidden p-5 transition-[translate,border-color,background] duration-250 hover:-translate-y-1 hover:border-(--glass-border-hover) hover:bg-(--glass-bg-strong)"
     >
       <div className="flex items-center justify-between text-[11px] text-muted-foreground">
         <span>
