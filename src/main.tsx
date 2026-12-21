@@ -1,4 +1,3 @@
-import { Analytics } from "@vercel/analytics/react";
 import { StrictMode, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
@@ -11,15 +10,24 @@ import Navbar from "./components/Navbar.tsx";
 import ScrollToTop from "./components/helpers/ScrollToTop.tsx";
 import Footer from "./components/Footer.tsx";
 import ObsidianBackground from "./components/ObsidianBackground.tsx";
+import { Analytics } from "@vercel/analytics/react";
 
-// Home page loads frist. Every other page is downloaded only when needed
-const Blog = lazy(() => import("./pages/Blog.tsx"));
-const Projects = lazy(() => import("./pages/Projects.tsx"));
-const ProjectDetail = lazy(() => import("./pages/ProjectDetail.tsx"));
-const Contact = lazy(() => import("./pages/Contact.tsx"));
-const BlogDetail = lazy(() => import("./pages/BlogDetail.tsx"));
-const OpenSource = lazy(() => import("./pages/OpenSource.tsx"));
-const OpenSourceDetail = lazy(() => import("./pages/OpenSourceDetail.tsx"));
+// Pages are downloaded on demand...
+const loadBlog = () => import("./pages/Blog.tsx");
+const loadProjects = () => import("./pages/Projects.tsx");
+const loadProjectDetail = () => import("./pages/ProjectDetail.tsx");
+const loadContact = () => import("./pages/Contact.tsx");
+const loadBlogDetail = () => import("./pages/BlogDetail.tsx");
+const loadOpenSource = () => import("./pages/OpenSource.tsx");
+const loadOpenSourceDetail = () => import("./pages/OpenSourceDetail.tsx");
+
+const Blog = lazy(loadBlog);
+const Projects = lazy(loadProjects);
+const ProjectDetail = lazy(loadProjectDetail);
+const Contact = lazy(loadContact);
+const BlogDetail = lazy(loadBlogDetail);
+const OpenSource = lazy(loadOpenSource);
+const OpenSourceDetail = lazy(loadOpenSourceDetail);
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -30,7 +38,6 @@ createRoot(document.getElementById("root")!).render(
       disableTransitionOnChange
     >
       <TooltipProvider delayDuration={200}>
-        {/* no <SmoothScroll> wrapper */}
         <BrowserRouter>
           <ScrollToTop />
           <div className="flex flex-col min-h-screen text-foreground">
@@ -61,3 +68,23 @@ createRoot(document.getElementById("root")!).render(
     </ThemeProvider>
   </StrictMode>,
 );
+
+// ...but once the home page is shown and the browser is idle, the small pages are fetched quietly,
+// so clicking a button opens the next page instantly. (The big blog-post page is left out on purpose.)
+const preloadPages = () => {
+  [
+    loadBlog,
+    loadProjects,
+    loadProjectDetail,
+    loadContact,
+    loadOpenSource,
+    loadOpenSourceDetail,
+  ].forEach((load) => {
+    load();
+  });
+};
+if ("requestIdleCallback" in window) {
+  window.requestIdleCallback(preloadPages, { timeout: 5000 });
+} else {
+  setTimeout(preloadPages, 3000);
+}
