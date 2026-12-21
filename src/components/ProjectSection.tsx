@@ -30,7 +30,7 @@ const ProjectSection = () => {
       <div className="flex justify-center pt-4">
         <Link to="/projects" className="btn-glass !px-5 !py-3 !text-[13px]">
           View all Projects ({projects.length})
-          <ChevronRight size={14} strokeWidth={2.25} />
+          <ChevronRight className="nudge-right" size={14} strokeWidth={2.25} />
         </Link>
       </div>
     </section>

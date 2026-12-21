@@ -19,7 +19,7 @@ const OpenSourceSection = () => {
       <div className="flex justify-center pt-2">
         <Link to="/opensource" className="btn-glass !px-5 !py-3 !text-[13px]">
           View all Contributions ({openSourceProjects.length})
-          <ChevronRight size={14} strokeWidth={2.25} />
+          <ChevronRight className="nudge-right" size={14} strokeWidth={2.25} />
         </Link>
       </div>
     </section>
