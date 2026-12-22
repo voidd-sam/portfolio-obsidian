@@ -1,12 +1,13 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
+import { cn } from "@/lib/utils";
 import {
   AnimatePresence,
+  animate,
   motion,
   useReducedMotion,
   type Transition,
 } from "motion/react";
-import { cn } from "@/lib/utils";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -520,6 +521,36 @@ const Chevron = ({
   </motion.svg>
 );
 
+const CountUp = ({
+  value,
+  reduceMotion,
+}: {
+  value: number;
+  reduceMotion: boolean | null;
+}) => {
+  const ref = React.useRef<HTMLSpanElement>(null);
+
+  React.useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node) return undefined;
+    if (reduceMotion || value === 0) {
+      node.textContent = value.toLocaleString();
+      return undefined;
+    }
+    node.textContent = "0";
+    const controls = animate(0, value, {
+      duration: 0.9,
+      ease: "easeOut",
+      onUpdate: (v) => {
+        node.textContent = Math.round(v).toLocaleString();
+      },
+    });
+    return () => controls.stop();
+  }, [value, reduceMotion]);
+
+  return <span ref={ref} />;
+};
+
 // ─── GitHubActivity ───────────────────────────────────────────────────────────
 
 type GitHubActivityProps = React.ComponentProps<"div"> & {
@@ -642,7 +673,8 @@ const GitHubActivity = ({
 
       {/* Heading: total contribution count + year */}
       <p className="mb-3 px-1 text-[13px] font-normal text-foreground">
-        {heading}
+        <CountUp value={total} reduceMotion={reduceMotion} /> contributions
+        {displayYear ? ` in ${displayYear}` : ""}
       </p>
 
       <ContributionGrid
