@@ -2,6 +2,7 @@ import { blogs } from "@/data/blog";
 import BlogCard from "./BlogCard";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
+import { FadeIn } from "./helpers/FadeIn";
 
 const BlogSection = () => {
   // pinned first, then newest first, top 2
@@ -17,12 +18,19 @@ const BlogSection = () => {
     <section id="blogs" className="w-full space-y-6">
       <p className="section-title">Blogs</p>
       <div className="flex flex-col gap-4">
-        {recentBlogs.map((blog) => (
-          <BlogCard key={blog.title} {...blog} />
+        {recentBlogs.map((blog, index) => (
+          <FadeIn
+            key={blog.title}
+            delay={index * 0.06}
+            yOffset={16}
+            duration={0.45}
+          >
+            <BlogCard {...blog} />
+          </FadeIn>
         ))}
       </div>
       <div className="flex justify-center pt-4">
-        <Link to="/blogs" className="btn-glass !px-5 !py-3 !text-[13px]">
+        <Link to="/blogs" className="btn-glass">
           View all Blogs ({blogs.length})
           <ChevronRight className="nudge-right" size={14} strokeWidth={2.25} />
         </Link>

@@ -29,7 +29,7 @@ const App = () => {
               <div className="h-40 animate-pulse bg-muted/20 rounded-xl" />
             }
           >
-            <FadeIn>
+            <FadeIn yOffset={0} duration={0.3}>
               <OpenSourceSection />
             </FadeIn>
           </Suspense>
@@ -38,7 +38,7 @@ const App = () => {
               <div className="h-40 animate-pulse bg-muted/20 rounded-xl" />
             }
           >
-            <FadeIn>
+            <FadeIn yOffset={0} duration={0.3}>
               <ProjectSection />
             </FadeIn>
           </Suspense>
@@ -47,7 +47,7 @@ const App = () => {
               <div className="h-40 animate-pulse bg-muted/20 rounded-xl" />
             }
           >
-            <FadeIn>
+            <FadeIn yOffset={0} duration={0.3}>
               <BlogSection />
             </FadeIn>
           </Suspense>

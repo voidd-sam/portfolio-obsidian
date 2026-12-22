@@ -24,7 +24,7 @@ const ProjectCard = ({
       tabIndex={0}
       onClick={() => navigate(slug)}
       onKeyDown={(e) => e.key === "Enter" && navigate(slug)}
-      className="project-card group flex w-full cursor-pointer flex-col gap-2 overflow-hidden p-3"
+      className="project-card group flex h-full w-full cursor-pointer flex-col gap-2 overflow-hidden p-3"
     >
       <div className="relative overflow-hidden rounded-[14px] border border-white/10 bg-muted/30">
         {pinned && <span className="thumb-pill">Featured</span>}
@@ -33,7 +33,7 @@ const ProjectCard = ({
           src={imgSrc}
           alt={name}
           loading="lazy"
-          className="aspect-video w-full object-cover"
+          className="aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       </div>
 

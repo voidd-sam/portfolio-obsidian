@@ -2,6 +2,7 @@ import ProjectCard from "./ProjectCard";
 import { projects } from "@/data/projects";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
+import { FadeIn } from "./helpers/FadeIn";
 
 const ProjectSection = () => {
   const pinnedProject = projects.find((p) => p.pinned);
@@ -18,17 +19,24 @@ const ProjectSection = () => {
       <p className="section-title">Projects</p>
 
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-7">
-        {displayProjects.map((project) => (
-          <ProjectCard
+        {displayProjects.map((project, index) => (
+          <FadeIn
             key={project.name}
-            {...project}
-            isNew={!project.pinned && project.name === newestProjectName}
-          />
+            delay={index * 0.06}
+            yOffset={16}
+            duration={0.45}
+            className="h-full"
+          >
+            <ProjectCard
+              {...project}
+              isNew={!project.pinned && project.name === newestProjectName}
+            />
+          </FadeIn>
         ))}
       </div>
 
       <div className="flex justify-center pt-4">
-        <Link to="/projects" className="btn-glass !px-5 !py-3 !text-[13px]">
+        <Link to="/projects" className="btn-glass">
           View all Projects ({projects.length})
           <ChevronRight className="nudge-right" size={14} strokeWidth={2.25} />
         </Link>
