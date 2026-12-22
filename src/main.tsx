@@ -11,7 +11,6 @@ import ScrollToTop from "./components/helpers/ScrollToTop.tsx";
 import Footer from "./components/Footer.tsx";
 import ObsidianBackground from "./components/ObsidianBackground.tsx";
 import { Analytics } from "@vercel/analytics/react";
-import ScrollProgress from "./components/helpers/ScrollProgress.tsx";
 
 // Pages are downloaded on demand...
 const loadBlog = () => import("./pages/Blog.tsx");
@@ -43,7 +42,6 @@ createRoot(document.getElementById("root")!).render(
           <ScrollToTop />
           <div className="flex flex-col min-h-screen text-foreground">
             <ObsidianBackground />
-            <ScrollProgress />
             <Navbar />
             <div className="flex-1">
               <Suspense fallback={null}>
