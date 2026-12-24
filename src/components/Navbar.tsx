@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Tabs, TabsList, TabsTrigger } from "./ui/tabs";
 import { useTheme } from "next-themes";
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 const navItems = [
   { href: "/projects", label: "Projects" },
@@ -46,11 +47,17 @@ const Navbar = () => {
   const { theme, setTheme } = useTheme();
   const currentTheme = theme ?? "system";
   const [isOpen, setIsOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   return (
     <>
       {/* Main Navbar */}
-      <nav className="nav-glass fixed left-1/2 top-7 z-50 flex w-auto max-w-[90%] -translate-x-1/2 items-center rounded-full px-6 py-3">
+      <motion.nav
+        initial={reduceMotion ? false : { y: -40 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="nav-glass fixed left-1/2 top-7 z-50 flex w-auto max-w-[90%] -translate-x-1/2 items-center rounded-full px-6 py-3"
+      >
         <div className="flex h-10 w-full items-center justify-between gap-4 px-2 md:w-auto md:justify-start">
           {/* Logo */}
           <Link
@@ -64,16 +71,30 @@ const Navbar = () => {
 
           {/* Desktop Navigation Links */}
           <div className="hidden flex-1 items-center justify-end gap-1 pr-3 md:flex">
-            {navItems.map(({ href, label }) => (
-              <Link
-                key={label}
-                to={href}
-                className="nav-link whitespace-nowrap !px-3 !py-2 !text-base !font-light"
-                data-active={location.pathname.startsWith(href)}
-              >
-                {label}
-              </Link>
-            ))}
+            {navItems.map(({ href, label }) => {
+              const isActive = location.pathname.startsWith(href);
+              return (
+                <Link
+                  key={label}
+                  to={href}
+                  className="nav-link relative isolate whitespace-nowrap !px-3 !py-2 !text-base !font-light data-[active=true]:bg-transparent"
+                  data-active={isActive}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="absolute inset-0 -z-10 rounded-full bg-foreground/10"
+                      transition={{
+                        type: "spring",
+                        stiffness: 500,
+                        damping: 40,
+                      }}
+                    />
+                  )}
+                  {label}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Divider */}
@@ -108,7 +129,7 @@ const Navbar = () => {
             />
           </button>
         </div>
-      </nav>
+      </motion.nav>
 
       {/* Mobile Menu */}
       <div
