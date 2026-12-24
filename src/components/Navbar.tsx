@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Tabs, TabsList, TabsTrigger } from "./ui/tabs";
 import { useTheme } from "next-themes";
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 const navItems = [
   { href: "/projects", label: "Projects" },
@@ -16,6 +16,16 @@ const themes = [
   { theme: "light", icon: Sun },
   { theme: "dark", icon: Moon },
 ];
+
+// Motion settings: tweak here.
+// active pill: soft spring with a tiny settle (liquid feel). hover pill: quicker, no overshoot.
+const activeSpring = {
+  type: "spring",
+  stiffness: 380,
+  damping: 30,
+  mass: 0.9,
+} as const;
+const hoverSpring = { type: "spring", stiffness: 500, damping: 38 } as const;
 
 const ThemeSwitch = ({
   value,
@@ -48,6 +58,7 @@ const Navbar = () => {
   const currentTheme = theme ?? "system";
   const [isOpen, setIsOpen] = useState(false);
   const reduceMotion = useReducedMotion();
+  const [hovered, setHovered] = useState<string | null>(null);
 
   return (
     <>
@@ -70,25 +81,46 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden flex-1 items-center justify-end gap-1 pr-3 md:flex">
+          <div
+            className="isolate hidden flex-1 items-center justify-end gap-1 pr-3 md:flex"
+            onPointerLeave={() => setHovered(null)}
+          >
             {navItems.map(({ href, label }) => {
               const isActive = location.pathname.startsWith(href);
               return (
                 <Link
                   key={label}
                   to={href}
-                  className="nav-link relative isolate whitespace-nowrap !px-3 !py-2 !text-base !font-light data-[active=true]:bg-transparent"
+                  className="nav-link relative whitespace-nowrap !px-3 !py-2 !text-base !font-light hover:bg-transparent data-[active=true]:bg-transparent"
                   data-active={isActive}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "mouse") setHovered(href);
+                  }}
+                  onFocus={() => setHovered(href)}
+                  onBlur={() => setHovered(null)}
                 >
+                  {/* faint highlight that follows the mouse from link to link */}
+                  <AnimatePresence>
+                    {hovered === href && (
+                      <motion.span
+                        key="hover-pill"
+                        layoutId="nav-hover-pill"
+                        className="absolute inset-0 -z-20 rounded-full bg-foreground/[0.07]"
+                        style={{ borderRadius: 9999 }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={hoverSpring}
+                      />
+                    )}
+                  </AnimatePresence>
+                  {/* glass pill on the active page, with a thin outline */}
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-foreground/10"
-                      transition={{
-                        type: "spring",
-                        stiffness: 500,
-                        damping: 40,
-                      }}
+                      className="absolute inset-0 -z-10 rounded-full border border-foreground/25 bg-linear-to-b from-foreground/[0.14] to-foreground/[0.08] bg-clip-padding"
+                      style={{ borderRadius: 9999 }}
+                      transition={activeSpring}
                     />
                   )}
                   {label}
