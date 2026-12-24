@@ -24,9 +24,9 @@ export const socials: SocialLink[] = [
     href: "mailto:sameerkhan.2h04@gmail.com",
   },
   {
-    name: "Leetcode",
-    icon: "/social/leetcode.svg",
-    href: "https://leetcode.com/",
+    name: "Codeberg",
+    icon: "/social/codeberg.svg",
+    href: "https://https://codeberg.org/void-sam/",
   },
   {
     name: "Medium",
@@ -34,5 +34,4 @@ export const socials: SocialLink[] = [
     darkIcon: "/social/medium-dark.svg",
     href: "https://medium.com/@void_sam",
   },
-
 ];
