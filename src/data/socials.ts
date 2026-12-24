@@ -26,7 +26,7 @@ export const socials: SocialLink[] = [
   {
     name: "Codeberg",
     icon: "/social/codeberg.svg",
-    href: "https://https://codeberg.org/void-sam/",
+    href: "https://codeberg.org/void-sam/",
   },
   {
     name: "Medium",
