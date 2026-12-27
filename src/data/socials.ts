@@ -19,9 +19,10 @@ export const socials: SocialLink[] = [
     href: "https://linkedin.com/in/void-sam",
   },
   {
-    name: "Gmail",
-    icon: "/social/gmail.svg",
-    href: "mailto:sameerkhan.2h04@gmail.com",
+    name: "Medium",
+    icon: "/social/medium-light.svg",
+    darkIcon: "/social/medium-dark.svg",
+    href: "https://www.medium.com/@void_sam",
   },
   {
     name: "Codeberg",
@@ -29,9 +30,8 @@ export const socials: SocialLink[] = [
     href: "https://codeberg.org/void-sam/",
   },
   {
-    name: "Medium",
-    icon: "/social/medium.svg",
-    darkIcon: "/social/medium-dark.svg",
-    href: "https://medium.com/@void_sam",
+    name: "Gmail",
+    icon: "/social/gmail.svg",
+    href: "mailto:sameerkhan.2h04@gmail.com",
   },
 ];
