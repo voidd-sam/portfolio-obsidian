@@ -68,8 +68,13 @@ const Hero = () => {
             </span>
           </h2>
           <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            Anyway...i like creating automated systems,and specialised in //{" "}
-            {/* <span className="inline align-middle">
+            My work revolves around data, automation, and building systems that
+            make things work better outside of that i usually find my interest
+            in GNU/linux, open source community and free (Liberté) softwares and
+            building tools, utilities that i wish existed often just they i like
+            and this is my protfolio. have a great day.
+            {/*    Anyway...i like creating automated systems,and specialised in {" "}
+            <span className="inline align-middle">
               {skills.map((skill) => (
                 <span
                   key={skill.name}
@@ -79,8 +84,10 @@ const Hero = () => {
                   {skill.name}
                 </span>
               ))}
-            </span>{" "}   */}
-            also exploring Arch Linux & Rust recently.
+            </span>{" "}
+            also exploring Arch Linux & Rust recently.  
+
+        */}
           </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
