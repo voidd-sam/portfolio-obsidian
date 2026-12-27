@@ -36,7 +36,7 @@ const Hero = () => {
             />
           </div>
           <div className="flex flex-col justify-center gap-3">
-            <h1 className="text-[28px] font-[370] tracking-tight text-foreground sm:text-[28px]">
+            <h1 className="text-[28px] font-[380] tracking-tight text-foreground sm:text-[28px]">
               Sameer Khan
             </h1>
             <div className="flex items-center gap-3 sm:gap-4">
@@ -52,7 +52,7 @@ const Hero = () => {
                     icon={icon}
                     darkIcon={darkIcon}
                     alt={name}
-                    className="h-6 w-6 sm:h-7 sm:w-7"
+                    className="h-6 w-6 rounded p-0.5 sm:h-7 sm:w-7"
                   />
                 </a>
               ))}
