@@ -1,6 +1,6 @@
 import { BookText, ChevronRight } from "lucide-react";
-import TechIcon from "./helpers/TechIcon";
-import { skills } from "@/data/tech";
+// import TechIcon from "./helpers/TechIcon";
+// import { skills } from "@/data/tech";
 import { socials } from "@/data/socials";
 import SocialIcon from "./helpers/SocialIcon";
 import RotatingHello from "./RotatingHello";
@@ -68,7 +68,7 @@ const Hero = () => {
             </span>
           </h2>
           <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            Anyway...i like creating automated systems,and specialised in
+            Anyway...i like creating automated systems,and specialised in //{" "}
             {/* <span className="inline align-middle">
               {skills.map((skill) => (
                 <span
