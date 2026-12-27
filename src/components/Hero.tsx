@@ -1,4 +1,4 @@
-import { BookText, ChevronRight } from "lucide-react";
+import { FileUser, Send } from "lucide-react";
 // import TechIcon from "./helpers/TechIcon";
 // import { skills } from "@/data/tech";
 import { socials } from "@/data/socials";
@@ -89,14 +89,10 @@ const Hero = () => {
         */}
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-1">
+          <div className="flex flex-wrap gap-8 pt-1">
             <Link to="/contact" className="btn-glass">
-              Get in Touch
-              <ChevronRight
-                className="nudge-right"
-                size={14}
-                strokeWidth={2.25}
-              />
+              Contacts
+              <Send size={14} strokeWidth={2.25} />
             </Link>
             <a
               href="/Sameer_DE.pdf"
@@ -105,7 +101,7 @@ const Hero = () => {
               className="btn-glass"
             >
               Resume
-              <BookText size={15} />
+              <FileUser size={15} strokeWidth={2.25} />
             </a>
           </div>
         </motion.div>

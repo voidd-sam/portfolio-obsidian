@@ -6,7 +6,7 @@ const Footer = () => {
           <span className="text-[13px] text-muted-foreground">
             Designed & Developed by
           </span>
-          <span className="text-[13px] font-medium tracking-tight text-foreground">
+          <span className="text-[15px] font-medium tracking-tight text-foreground">
             Sameer Khan
           </span>
         </p>
