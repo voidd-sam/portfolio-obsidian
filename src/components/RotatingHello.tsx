@@ -11,7 +11,7 @@ const GREETINGS: Greeting[] = [
   { text: "こんにちは", lang: "ja", dir: "ltr" },
   { text: "नमस्ते", lang: "hi", dir: "ltr" },
   { text: "Bonjour", lang: "fr", dir: "ltr" },
-  { text: "hallo", lang: "gr", dir: "ltr" },
+  { text: "Hallo", lang: "gr", dir: "ltr" },
   { text: "Ciao", lang: "it", dir: "ltr" },
   { text: "你好", lang: "cn", dir: "ltr" },
 ];
