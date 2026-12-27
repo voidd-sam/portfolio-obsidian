@@ -52,7 +52,7 @@ const Hero = () => {
                     icon={icon}
                     darkIcon={darkIcon}
                     alt={name}
-                    className="h-6 w-6 rounded p-0.5 sm:h-7 sm:w-7"
+                    className="h-6 w-6 rounded p-0.2 sm:h-7 sm:w-7"
                   />
                 </a>
               ))}
