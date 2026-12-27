@@ -2,8 +2,8 @@
 
 /* Light-mode fallbacks (dark is the real theme) */
 :root {
-  --obs-dim: 0.6;
-  --obs-dim-portrait: 0.4;
+  --obs-dim: 0.2;
+  --obs-dim-portrait: 0.1;
   --r-badge: 10px;
   --r-btn: 999px;
   --r-thumb: 14px;
