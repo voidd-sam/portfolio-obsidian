@@ -3,6 +3,7 @@ import TechIcon from "./helpers/TechIcon";
 import { skills } from "@/data/tech";
 import { socials } from "@/data/socials";
 import SocialIcon from "./helpers/SocialIcon";
+import RotatingHello from "./RotatingHello";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
@@ -61,9 +62,9 @@ const Hero = () => {
 
         <motion.div variants={itemVariants} className="space-y-5">
           <h2 className="text-[1.7rem] font-normal leading-[1.3] tracking-tight text-foreground sm:text-[2rem] md:text-[2.15rem]">
-            Data Engineer/Analyst -{" "}
+            <RotatingHello />{" "}
             <span className="font-light text-muted-foreground">
-              Yep, that sounds boring.
+              I'm data engineer and analyst.
             </span>
           </h2>
           <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
