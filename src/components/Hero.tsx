@@ -36,7 +36,7 @@ const Hero = () => {
             />
           </div>
           <div className="flex flex-col justify-center gap-3">
-            <h1 className="text-[30px] font-[360] tracking-tight text-foreground sm:text-[28px]">
+            <h1 className="text-[28px] font-[370] tracking-tight text-foreground sm:text-[28px]">
               Sameer Khan
             </h1>
             <div className="flex items-center gap-3 sm:gap-4">
