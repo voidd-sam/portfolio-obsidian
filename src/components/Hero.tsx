@@ -69,10 +69,9 @@ const Hero = () => {
           </h2>
           <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             My work revolves around data, automation, and building systems that
-            make things work better outside of that i usually find my interest
-            in GNU/linux, open source community and free (Liberté) softwares and
-            building tools, utilities that i wish existed often just they i like
-            and this is my protfolio. have a great day.
+            make things work better. Beyond that, i usually find my interest in
+            GNU/Linux, open-source communities, and Free (Liberté) Software. and
+            building tools and utilities often just the way I wish they existed.
             {/*    Anyway...i like creating automated systems,and specialised in {" "}
             <span className="inline align-middle">
               {skills.map((skill) => (
