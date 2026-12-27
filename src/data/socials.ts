@@ -7,12 +7,6 @@ export interface SocialLink {
 
 export const socials: SocialLink[] = [
   {
-    name: "Github",
-    icon: "/social/github.svg",
-    darkIcon: "/social/github-dark.svg",
-    href: "https://github.com/voidd-sam",
-  },
-  {
     name: "Linkedin",
     icon: "/social/linkedin.svg",
     darkIcon: "/social/linkedin-dark.svg",
@@ -23,6 +17,12 @@ export const socials: SocialLink[] = [
     icon: "/social/medium-light.svg",
     darkIcon: "/social/medium-dark.svg",
     href: "https://www.medium.com/@void_sam",
+  },
+  {
+    name: "Github",
+    icon: "/social/github.svg",
+    darkIcon: "/social/github-dark.svg",
+    href: "https://github.com/voidd-sam",
   },
   {
     name: "Codeberg",
