@@ -6,14 +6,14 @@ type Greeting = { text: string; lang: string; dir: "ltr" | "rtl" };
 // Order matters: the component loops through these forever.
 const GREETINGS: Greeting[] = [
   { text: "Hello", lang: "en", dir: "ltr" },
-  { text: "नमस्ते", lang: "hi", dir: "ltr" },
-  { text: "hallo", lang: "gr", dir: "ltr" },
-  { text: "مرحبا", lang: "ar", dir: "rtl" },
-  { text: "Bonjour", lang: "fr", dir: "ltr" },
   { text: "こんにちは", lang: "ja", dir: "ltr" },
-  { text: "Ciao", lang: "it", dir: "ltr" },
+  { text: "مرحبا", lang: "ar", dir: "rtl" },
   { text: "안녕하세요", lang: "ko", dir: "ltr" },
-  { text: "你好", lang: "it", dir: "ltr" },
+  { text: "नमस्ते", lang: "hi", dir: "ltr" },
+  { text: "Bonjour", lang: "fr", dir: "ltr" },
+  { text: "hallo", lang: "gr", dir: "ltr" },
+  { text: "Ciao", lang: "it", dir: "ltr" },
+  { text: "你好", lang: "cn", dir: "ltr" },
 ];
 
 const HOLD_MS = 1500; // how long each word stays fully visible
