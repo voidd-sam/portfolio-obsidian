@@ -15,7 +15,7 @@ export const socials: SocialLink[] = [
   {
     name: "Medium",
     icon: "/social/medium-light.svg",
-    darkIcon: "/social/medium-dark00.svg",
+    darkIcon: "/social/medium-dark01.svg",
     href: "https://www.medium.com/@void_sam",
   },
   {
