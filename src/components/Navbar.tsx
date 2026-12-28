@@ -67,9 +67,9 @@ const Navbar = () => {
         initial={reduceMotion ? false : { y: -40 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="nav-glass fixed left-1/2 top-7 z-50 flex w-auto max-w-[90%] -translate-x-1/2 items-center rounded-full px-6 py-3"
+        className="nav-glass fixed left-1/2 top-7 z-50 flex w-auto max-w-[90%] -translate-x-1/2 items-center rounded-full px-3 py-6"
       >
-        <div className="flex h-10 w-full items-center justify-between gap-4 px-2 md:w-auto md:justify-start">
+        <div className="flex h-10 w-full items-center justify-between gap-4 px-1 md:w-auto md:justify-start md:px-2">
           {/* Logo */}
           <Link
             to="/"
