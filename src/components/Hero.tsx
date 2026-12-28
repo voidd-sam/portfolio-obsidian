@@ -64,7 +64,7 @@ const Hero = () => {
           <h2 className="text-[26px] font-normal leading-[1.3] tracking-tight text-foreground">
             <RotatingHello />{" "}
             <span className="font-light text-muted-foreground">
-              I'm data engineer and analyst.
+              I'm a data engineer and analyst.
             </span>
           </h2>
           <p className="text-base font-light leading-7 text-muted-foreground sm:text-lg sm:leading-8">
