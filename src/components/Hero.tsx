@@ -30,9 +30,9 @@ const Hero = () => {
               src={`${import.meta.env.BASE_URL}images/profile.jpg`}
               alt="profile"
               decoding="async"
-              width={144}
-              height={144}
-              className="block h-30 w-30 shrink-0 object-cover object-center sm:h-36 sm:w-36"
+              width={146}
+              height={146}
+              className="block h-[122px] w-[122px] shrink-0 object-cover object-center sm:h-[146px] sm:w-[146px]"
             />
           </div>
           <div className="flex flex-col justify-center gap-3">
@@ -61,7 +61,7 @@ const Hero = () => {
         </motion.div>
 
         <motion.div variants={itemVariants} className="space-y-5">
-          <h2 className="text-[1.7rem] font-normal leading-[1.3] tracking-tight text-foreground sm:text-[2rem] md:text-[2.15rem]">
+          <h2 className="text-[26px] font-normal leading-[1.3] tracking-tight text-foreground">
             <RotatingHello />{" "}
             <span className="font-light text-muted-foreground">
               I'm data engineer and analyst.
