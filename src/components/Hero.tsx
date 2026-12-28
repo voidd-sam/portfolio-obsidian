@@ -32,7 +32,7 @@ const Hero = () => {
               decoding="async"
               width={146}
               height={146}
-              className="block h-[150px] w-[150px] shrink-0 object-cover object-center sm:h-[146px] sm:w-[146px]"
+              className="block h-[130px] w-[130px] shrink-0 object-cover object-center sm:h-[146px] sm:w-[146px]"
             />
           </div>
           <div className="flex flex-col justify-center gap-3">
@@ -61,7 +61,7 @@ const Hero = () => {
         </motion.div>
 
         <motion.div variants={itemVariants} className="space-y-5">
-          <h2 className="text-[26px] font-normal leading-[1.3] tracking-tight text-foreground">
+          <h2 className="text-[16px] font-normal leading-[1.3] tracking-tight text-foreground">
             <RotatingHello />{" "}
             <span className="font-light text-muted-foreground">
               I'm data engineer and analyst.
