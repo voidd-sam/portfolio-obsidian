@@ -25,7 +25,8 @@ export const openSourceProjects: OpenSourceProject[] = [
     logoLight: "/images/opensource/hyprland-light.svg",
     logoDark: "/images/opensource/hyprland-dark.svg",
     link: "https://github.com/voidd-sam/lace-hyprland",
-    description: "A hyprland desktop setup for linux",
+    description:
+      "A glass style Hyprland desktop. Blurred bar and launcher, translucent windows, one color palette for all, color palette generated from the wallpaper using pywal16",
     prs: [
       {
         id: "11734",
