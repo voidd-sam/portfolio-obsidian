@@ -32,7 +32,7 @@ const Hero = () => {
               decoding="async"
               width={146}
               height={146}
-              className="block h-[126px] w-[126px] shrink-0 object-cover object-center sm:h-[146px] sm:w-[146px]"
+              className="block h-[124px] w-[124px] shrink-0 object-cover object-center sm:h-[146px] sm:w-[146px]"
             />
           </div>
           <div className="flex flex-col justify-center gap-3">
