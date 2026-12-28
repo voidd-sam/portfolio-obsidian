@@ -30,7 +30,7 @@ const App = () => {
             }
           >
             <FadeIn yOffset={0} duration={0.3}>
-              <OpenSourceSection />
+              <ProjectSection />
             </FadeIn>
           </Suspense>
           <Suspense
@@ -39,7 +39,7 @@ const App = () => {
             }
           >
             <FadeIn yOffset={0} duration={0.3}>
-              <ProjectSection />
+              <OpenSourceSection />
             </FadeIn>
           </Suspense>
           <Suspense
