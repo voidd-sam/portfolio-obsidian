@@ -26,12 +26,14 @@ export const socials: SocialLink[] = [
   },
   {
     name: "Codeberg",
-    icon: "/social/codeberg.svg",
+    icon: "/social/codeberg-light.svg",
+    darkIcon: "/social/codeberg-dark.svg",
     href: "https://codeberg.org/void-sam/",
   },
   {
     name: "Gmail",
-    icon: "/social/gmail.svg",
+    icon: "/social/gmail-light.svg",
+    darkIcon: "/social/gmail-dark.svg",
     href: "mailto:sameerkhan.2h04@gmail.com",
   },
 ];
