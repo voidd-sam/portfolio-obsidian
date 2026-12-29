@@ -8,9 +8,7 @@
   --r-btn: 999px;
   --r-thumb: 14px;
   --r-card: 20px;
-  --r-control: var(
-    --r-badge
-  ); /* buttons and chips; change only this to round them differently */
+  --r-control: 16px;
 
   /* ONE frost setting for everything */
   --glass-blur: 4px;
