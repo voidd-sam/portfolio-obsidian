@@ -27,7 +27,7 @@ const Hero = () => {
         >
           <div className="shrink-0 transform-gpu overflow-hidden rounded-full">
             <img
-              src={`${import.meta.env.BASE_URL}images/profile.jpg`}
+              src={`${import.meta.env.BASE_URL}images/sam02.png`}
               alt="profile"
               decoding="async"
               width={146}
